@@ -5,6 +5,7 @@ import type { IconType } from 'react-icons';
 import { focusRing, useInteraction } from '../../hooks/useInteraction';
 import { useThemeContext } from '../../theme/ThemeProvider';
 import type { Theme, ThemePreference } from '../../theme/ThemeProvider';
+import { styleSheet } from '../../theme/styleSheet';
 
 const LABEL: Record<ThemePreference, string> = {
 	system: 'System theme',
@@ -18,8 +19,27 @@ const ICON: Record<ThemePreference, IconType> = {
 	dark: FaMoon,
 };
 
+export function ThemeButton() {
+	const { theme, preference, cycle } = useThemeContext();
+	const styles = useMemo(() => createStyles(theme), [theme]);
+	const { active, focused, bind } = useInteraction();
+	const Icon = ICON[preference];
+
+	return (
+		<button
+			type="button"
+			onClick={cycle}
+			title={LABEL[preference]}
+			aria-label={`${LABEL[preference]} — click to change`}
+			{...bind}
+			style={styles.root(active, focused)}>
+			<Icon aria-hidden="true" />
+		</button>
+	);
+}
+
 const createStyles = (theme: Theme) =>
-	Object.freeze({
+	styleSheet({
 		root: (active: boolean, focused: boolean): CSSProperties => ({
 			position: 'fixed',
 			top: theme.layout.edge,
@@ -42,22 +62,3 @@ const createStyles = (theme: Theme) =>
 			...focusRing(focused, theme.color.accent),
 		}),
 	});
-
-export function ThemeButton() {
-	const { theme, preference, cycle } = useThemeContext();
-	const styles = useMemo(() => createStyles(theme), [theme]);
-	const { active, focused, bind } = useInteraction();
-	const Icon = ICON[preference];
-
-	return (
-		<button
-			type="button"
-			onClick={cycle}
-			title={LABEL[preference]}
-			aria-label={`${LABEL[preference]} — click to change`}
-			{...bind}
-			style={styles.root(active, focused)}>
-			<Icon aria-hidden="true" />
-		</button>
-	);
-}

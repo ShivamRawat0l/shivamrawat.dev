@@ -1,24 +1,8 @@
 import { useMemo } from 'react';
-import type { CSSProperties } from 'react';
 import { profile } from '../../data/portfolio';
 import { useTheme } from '../../theme/ThemeProvider';
 import type { Theme } from '../../theme/ThemeProvider';
-
-const createStyles = (theme: Theme) =>
-	Object.freeze({
-		root: {
-			marginTop: theme.layout.sectionGap,
-			paddingBottom: theme.gap.block,
-			display: 'flex',
-			flexWrap: 'wrap',
-			alignItems: 'center',
-			justifyContent: 'space-between',
-			gap: theme.gap.tight,
-			color: theme.color.textFaint,
-			fontSize: theme.fontSize.xs,
-			lineHeight: 1.6,
-		} satisfies CSSProperties,
-	});
+import { styleSheet } from '../../theme/styleSheet';
 
 export function SiteFooter() {
 	const theme = useTheme();
@@ -33,3 +17,18 @@ export function SiteFooter() {
 		</footer>
 	);
 }
+
+const createStyles = (theme: Theme) =>
+	styleSheet({
+		root: {
+			marginTop: theme.layout.sectionGap,
+			paddingBottom: theme.gap.block,
+			display: 'flex',
+			flexWrap: 'wrap',
+			alignItems: 'center',
+			justifyContent: 'space-between',
+			gap: theme.gap.tight,
+			color: theme.color.textFaint,
+			fontSize: theme.fontSize.xs,
+		},
+	});

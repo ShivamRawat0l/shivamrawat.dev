@@ -1,0 +1,35 @@
+const brandColors: Record<string, string> = {
+	'React Native': '#61dafb',
+	'React.js': '#61dafb',
+	Reanimated: '#61dafb',
+	Expo: '#4630eb',
+	TypeScript: '#3178c6',
+	Swift: '#f05138',
+	SwiftUI: '#f05138',
+	iOS: '#8e8e93',
+	UIKit: '#147efb',
+	Kotlin: '#7f52ff',
+	'Node.js': '#5fa04e',
+	GraphQL: '#e10098',
+	SSE: '#5fa04e',
+	REST: '#5fa04e',
+	Redux: '#764abc',
+	MobX: '#ff9955',
+	Zustand: '#c9822f',
+	RxDB: '#e6008d',
+	Firebase: '#ffca28',
+	Notifications: '#ffca28',
+	Twilio: '#f22f46',
+	Agora: '#099dfd',
+	Appwrite: '#fd366e',
+	Analytics: '#e37400',
+	npm: '#cb3837',
+	Maps: '#34a853',
+	'Canvas API': '#e34f26',
+	'CI/CD': '#2088ff',
+	'AI Agents': '#d97757',
+};
+
+export function getTechColor(name: string) {
+	return brandColors[name];
+}

@@ -17,29 +17,9 @@ import { ProjectsSection } from './components/sections/ProjectsSection';
 import { SkillsStrip } from './components/sections/SkillsStrip';
 import { useTheme } from './theme/ThemeProvider';
 import type { Theme } from './theme/ThemeProvider';
+import { styleSheet } from './theme/styleSheet';
 
 const mediumUrl = socialLinks.find((link) => link.label === 'Medium')?.url;
-
-const createStyles = (theme: Theme) =>
-	Object.freeze({
-		shell: {
-			display: 'flex',
-			alignItems: 'flex-start',
-			minHeight: '100dvh',
-		} satisfies CSSProperties,
-		column: (compact: boolean): CSSProperties => ({
-			flex: 1,
-			minWidth: 0,
-			display: 'flex',
-			justifyContent: 'center',
-			paddingInline: theme.layout.gutter,
-			paddingBottom: compact ? theme.gap.block + theme.gap.stack : 0,
-		}),
-		content: {
-			width: '100%',
-			maxWidth: theme.layout.maxWidth,
-		} satisfies CSSProperties,
-	});
 
 export function App() {
 	const theme = useTheme();
@@ -79,3 +59,24 @@ export function App() {
 		</div>
 	);
 }
+
+const createStyles = (theme: Theme) =>
+	styleSheet({
+		shell: {
+			display: 'flex',
+			alignItems: 'flex-start',
+			minHeight: '100dvh',
+		},
+		column: (compact: boolean): CSSProperties => ({
+			flex: 1,
+			minWidth: 0,
+			display: 'flex',
+			justifyContent: 'center',
+			paddingInline: theme.layout.gutter,
+			paddingBottom: compact ? theme.gap.block + theme.gap.stack : 0,
+		}),
+		content: {
+			width: '100%',
+			maxWidth: theme.layout.maxWidth,
+		},
+	});

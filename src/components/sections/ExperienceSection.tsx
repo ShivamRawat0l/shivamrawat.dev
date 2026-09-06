@@ -1,36 +1,13 @@
 import { useMemo } from 'react';
-import type { CSSProperties } from 'react';
 import { useTheme } from '../../theme/ThemeProvider';
 import type { Theme } from '../../theme/ThemeProvider';
+import { styleSheet } from '../../theme/styleSheet';
 import type { Experience } from '../../types/portfolio';
 import { Section } from '../layout/Section';
 import { Heading3 } from '../ui/Heading3';
 import { Label } from '../ui/Label';
 
 type ExperienceSectionProps = { items: Experience[] };
-
-const createStyles = (theme: Theme) =>
-	Object.freeze({
-		list: {
-			margin: 0,
-			padding: 0,
-			listStyle: 'none',
-			display: 'grid',
-			justifyItems: 'start',
-			gap: theme.gap.stack,
-		} satisfies CSSProperties,
-		item: {
-			display: 'grid',
-			justifyItems: 'start',
-			gap: theme.space[1],
-		} satisfies CSSProperties,
-		company: {
-			margin: 0,
-			color: theme.color.textMuted,
-			fontSize: theme.fontSize.sm,
-			lineHeight: 1.65,
-		} satisfies CSSProperties,
-	});
 
 export function ExperienceSection({ items }: ExperienceSectionProps) {
 	const theme = useTheme();
@@ -50,3 +27,25 @@ export function ExperienceSection({ items }: ExperienceSectionProps) {
 		</Section>
 	);
 }
+
+const createStyles = (theme: Theme) =>
+	styleSheet({
+		list: {
+			margin: 0,
+			padding: 0,
+			listStyle: 'none',
+			display: 'grid',
+			justifyItems: 'start',
+			gap: theme.gap.stack,
+		},
+		item: {
+			display: 'grid',
+			justifyItems: 'start',
+			gap: theme.space[1],
+		},
+		company: {
+			margin: 0,
+			color: theme.color.textMuted,
+			fontSize: theme.fontSize.sm,
+		},
+	});

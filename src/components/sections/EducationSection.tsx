@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
-import type { CSSProperties } from 'react';
 import { FaEnvelope, FaGithub, FaPhone } from 'react-icons/fa';
 import { profile } from '../../data/portfolio';
 import { useTheme } from '../../theme/ThemeProvider';
 import type { Theme } from '../../theme/ThemeProvider';
+import { styleSheet } from '../../theme/styleSheet';
 import type { Education } from '../../types/portfolio';
 import { Section } from '../layout/Section';
 import { Button } from '../ui/Button';
@@ -12,46 +12,6 @@ import { Label } from '../ui/Label';
 import { Row } from '../ui/Row';
 
 type EducationSectionProps = { items: Education[] };
-
-const createStyles = (theme: Theme) =>
-	Object.freeze({
-		list: {
-			display: 'grid',
-			justifyItems: 'start',
-			gap: theme.gap.stack,
-		} satisfies CSSProperties,
-		item: {
-			display: 'grid',
-			justifyItems: 'start',
-			gap: theme.space[1],
-		} satisfies CSSProperties,
-		school: {
-			margin: 0,
-			color: theme.color.textMuted,
-			fontSize: theme.fontSize.sm,
-			lineHeight: 1.65,
-		} satisfies CSSProperties,
-		contact: {
-			marginTop: theme.gap.block,
-			display: 'grid',
-			justifyItems: 'start',
-			gap: theme.gap.content,
-		} satisfies CSSProperties,
-		heading: {
-			margin: 0,
-			fontSize: theme.fontSize.h2,
-			fontWeight: theme.font.weight.bold,
-			letterSpacing: '-0.02em',
-			lineHeight: 1.2,
-			color: theme.color.text,
-		} satisfies CSSProperties,
-		copy: {
-			margin: 0,
-			color: theme.color.textMuted,
-			fontSize: theme.fontSize.sm,
-			lineHeight: 1.65,
-		} satisfies CSSProperties,
-	});
 
 export function EducationSection({ items }: EducationSectionProps) {
 	const theme = useTheme();
@@ -90,3 +50,40 @@ export function EducationSection({ items }: EducationSectionProps) {
 		</Section>
 	);
 }
+
+const createStyles = (theme: Theme) =>
+	styleSheet({
+		list: {
+			display: 'grid',
+			justifyItems: 'start',
+			gap: theme.gap.stack,
+		},
+		item: {
+			display: 'grid',
+			justifyItems: 'start',
+			gap: theme.space[1],
+		},
+		school: {
+			margin: 0,
+			color: theme.color.textMuted,
+			fontSize: theme.fontSize.sm,
+		},
+		contact: {
+			marginTop: theme.gap.block,
+			display: 'grid',
+			justifyItems: 'start',
+			gap: theme.gap.content,
+		},
+		heading: {
+			margin: 0,
+			fontSize: theme.fontSize.h2,
+			fontWeight: theme.font.bold,
+			lineHeight: 1.15,
+			color: theme.color.text,
+		},
+		copy: {
+			margin: 0,
+			color: theme.color.textMuted,
+			fontSize: theme.fontSize.sm,
+		},
+	});

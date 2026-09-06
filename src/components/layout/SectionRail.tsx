@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
-import type { CSSProperties } from 'react';
 import { useMaxWidth } from '../../hooks/useMediaQuery';
 import { useTheme } from '../../theme/ThemeProvider';
 import type { Theme } from '../../theme/ThemeProvider';
+import { styleSheet } from '../../theme/styleSheet';
 import { RailLink } from './RailLink';
 import { RAIL_ITEMS } from './railItems';
 
@@ -11,8 +11,22 @@ type SectionRailProps = {
 	onNavigate: (id: string) => void;
 };
 
+export function SectionRail({ active, onNavigate }: SectionRailProps) {
+	const theme = useTheme();
+	const styles = useMemo(() => createStyles(theme), [theme]);
+	const compact = useMaxWidth(theme.layout.railBreakpoint);
+
+	return (
+		<nav aria-label="Page overview" style={compact ? styles.strip : styles.rail}>
+			{RAIL_ITEMS.map((item) => (
+				<RailLink key={item.id} item={item} active={active === item.id} onNavigate={onNavigate} compact={compact} />
+			))}
+		</nav>
+	);
+}
+
 const createStyles = (theme: Theme) =>
-	Object.freeze({
+	styleSheet({
 		rail: {
 			position: 'sticky',
 			top: 0,
@@ -27,7 +41,7 @@ const createStyles = (theme: Theme) =>
 			alignItems: 'stretch',
 			gap: theme.space[1],
 			padding: theme.layout.edge,
-		} satisfies CSSProperties,
+		},
 		strip: {
 			position: 'fixed',
 			left: 0,
@@ -43,19 +57,5 @@ const createStyles = (theme: Theme) =>
 			WebkitBackdropFilter: 'saturate(160%) blur(12px)',
 			overflowX: 'auto',
 			scrollbarWidth: 'none',
-		} satisfies CSSProperties,
+		},
 	});
-
-export function SectionRail({ active, onNavigate }: SectionRailProps) {
-	const theme = useTheme();
-	const styles = useMemo(() => createStyles(theme), [theme]);
-	const compact = useMaxWidth(theme.layout.railBreakpoint);
-
-	return (
-		<nav aria-label="Page overview" style={compact ? styles.strip : styles.rail}>
-			{RAIL_ITEMS.map((item) => (
-				<RailLink key={item.id} item={item} active={active === item.id} onNavigate={onNavigate} compact={compact} />
-			))}
-		</nav>
-	);
-}

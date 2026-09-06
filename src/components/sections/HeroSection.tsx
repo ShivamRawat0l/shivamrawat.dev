@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
-import type { CSSProperties } from 'react';
 import { motion } from 'motion/react';
 import { FaArrowRight, FaBriefcase, FaDownload, FaMapMarkerAlt, FaMobileAlt } from 'react-icons/fa';
 import { profile, yearsOfExperience } from '../../data/portfolio';
 import { useTheme } from '../../theme/ThemeProvider';
 import type { Theme } from '../../theme/ThemeProvider';
+import { styleSheet } from '../../theme/styleSheet';
 import type { SocialLink } from '../../types/portfolio';
 import { Button } from '../ui/Button';
 import { Row } from '../ui/Row';
@@ -17,68 +17,6 @@ const fadeUp = {
 	initial: { opacity: 0, y: 12 },
 	animate: { opacity: 1, y: 0 },
 };
-
-const createStyles = (theme: Theme) =>
-	Object.freeze({
-		root: {
-			display: 'grid',
-			justifyItems: 'start',
-			gap: theme.gap.stack,
-			paddingTop: theme.gap.block,
-		} satisfies CSSProperties,
-		status: {
-			display: 'inline-flex',
-			alignItems: 'center',
-			gap: theme.gap.icon,
-			padding: `${theme.space[1]}px ${theme.space[3]}px`,
-			borderRadius: theme.radius.full,
-			border: `1px solid ${theme.color.border}`,
-			background: theme.color.surface,
-			fontSize: theme.fontSize.xs,
-			lineHeight: 1.6,
-			color: theme.color.textMuted,
-		} satisfies CSSProperties,
-		dot: {
-			width: 7,
-			height: 7,
-			borderRadius: theme.radius.full,
-			background: theme.color.accentFill,
-		} satisfies CSSProperties,
-		role: {
-			margin: 0,
-			fontSize: 'clamp(1.125rem, 2.6vw, 1.375rem)',
-			fontWeight: theme.font.weight.semibold,
-			letterSpacing: '-0.02em',
-			lineHeight: 1.4,
-			color: theme.color.text,
-		} satisfies CSSProperties,
-		summary: {
-			margin: 0,
-			maxWidth: '36rem',
-			color: theme.color.textMuted,
-			fontSize: theme.fontSize.lg,
-			lineHeight: 1.65,
-		} satisfies CSSProperties,
-		facts: {
-			margin: 0,
-			padding: 0,
-			listStyle: 'none',
-			display: 'flex',
-			flexWrap: 'wrap',
-			alignItems: 'center',
-			gap: `${theme.gap.inline}px ${theme.gap.stack}px`,
-		} satisfies CSSProperties,
-		fact: {
-			display: 'inline-flex',
-			alignItems: 'center',
-			gap: theme.gap.icon,
-			fontSize: theme.fontSize.xs,
-			letterSpacing: '0.04em',
-			lineHeight: 1.6,
-			textTransform: 'uppercase',
-			color: theme.color.textMuted,
-		} satisfies CSSProperties,
-	});
 
 export function HeroSection({ links }: HeroSectionProps) {
 	const theme = useTheme();
@@ -134,3 +72,60 @@ export function HeroSection({ links }: HeroSectionProps) {
 		</header>
 	);
 }
+
+const createStyles = (theme: Theme) =>
+	styleSheet({
+		root: {
+			display: 'grid',
+			justifyItems: 'start',
+			gap: theme.gap.stack,
+			paddingTop: theme.gap.block,
+		},
+		status: {
+			display: 'inline-flex',
+			alignItems: 'center',
+			gap: theme.gap.icon,
+			padding: `${theme.space[1]}px ${theme.space[3]}px`,
+			borderRadius: theme.radius.full,
+			border: `1px solid ${theme.color.border}`,
+			background: theme.color.surface,
+			fontSize: theme.fontSize.xs,
+			color: theme.color.textMuted,
+		},
+		dot: {
+			width: 7,
+			height: 7,
+			borderRadius: theme.radius.full,
+			background: theme.color.accentFill,
+		},
+		role: {
+			margin: 0,
+			fontSize: 'clamp(1.125rem, 2.6vw, 1.375rem)',
+			fontWeight: theme.font.light,
+			lineHeight: 1.3,
+			color: theme.color.text,
+		},
+		summary: {
+			margin: 0,
+			maxWidth: '36rem',
+			color: theme.color.textMuted,
+			fontSize: theme.fontSize.lg,
+		},
+		facts: {
+			margin: 0,
+			padding: 0,
+			listStyle: 'none',
+			display: 'flex',
+			flexWrap: 'wrap',
+			alignItems: 'center',
+			gap: `${theme.gap.inline}px ${theme.gap.stack}px`,
+		},
+		fact: {
+			display: 'inline-flex',
+			alignItems: 'center',
+			gap: theme.gap.icon,
+			fontSize: theme.fontSize.xs,
+			textTransform: 'uppercase',
+			color: theme.color.textMuted,
+		},
+	});

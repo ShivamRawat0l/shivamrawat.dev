@@ -3,11 +3,24 @@ import type { CSSProperties } from 'react';
 import { useInteraction } from '../../hooks/useInteraction';
 import { useTheme } from '../../theme/ThemeProvider';
 import type { Theme } from '../../theme/ThemeProvider';
+import { styleSheet } from '../../theme/styleSheet';
 
 type SkipLinkProps = { targetId: string };
 
+export function SkipLink({ targetId }: SkipLinkProps) {
+	const theme = useTheme();
+	const styles = useMemo(() => createStyles(theme), [theme]);
+	const { focused, bind } = useInteraction();
+
+	return (
+		<a href={`#${targetId}`} {...bind} style={styles.root(focused)}>
+			Skip to content
+		</a>
+	);
+}
+
 const createStyles = (theme: Theme) =>
-	Object.freeze({
+	styleSheet({
 		root: (focused: boolean): CSSProperties => ({
 			position: 'fixed',
 			left: theme.layout.edge,
@@ -23,15 +36,3 @@ const createStyles = (theme: Theme) =>
 			transition: `transform ${theme.transition.fast}`,
 		}),
 	});
-
-export function SkipLink({ targetId }: SkipLinkProps) {
-	const theme = useTheme();
-	const styles = useMemo(() => createStyles(theme), [theme]);
-	const { focused, bind } = useInteraction();
-
-	return (
-		<a href={`#${targetId}`} {...bind} style={styles.root(focused)}>
-			Skip to content
-		</a>
-	);
-}

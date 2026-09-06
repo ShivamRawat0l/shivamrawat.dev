@@ -1,19 +1,12 @@
 import { useMemo } from 'react';
-import type { CSSProperties } from 'react';
 import { useTheme } from '../../theme/ThemeProvider';
 import type { Theme } from '../../theme/ThemeProvider';
-import { getTechIcon } from '../../utils/techIcons';
+import { styleSheet } from '../../theme/styleSheet';
 import { Row } from '../ui/Row';
 import { Tag } from '../ui/Tag';
+import { TechIcon } from '../ui/TechIcon';
 
 type SkillsStripProps = { skills: string[] };
-
-const createStyles = (theme: Theme) =>
-	Object.freeze({
-		root: {
-			marginTop: theme.gap.block,
-		} satisfies CSSProperties,
-	});
 
 export function SkillsStrip({ skills }: SkillsStripProps) {
 	const theme = useTheme();
@@ -22,16 +15,20 @@ export function SkillsStrip({ skills }: SkillsStripProps) {
 	return (
 		<div aria-label="Core skills" style={styles.root}>
 			<Row>
-				{skills.map((skill) => {
-					const Icon = getTechIcon(skill);
-					return (
-						<Tag key={skill}>
-							<Icon aria-hidden="true" />
-							{skill}
-						</Tag>
-					);
-				})}
+				{skills.map((skill) => (
+					<Tag key={skill}>
+						<TechIcon name={skill} />
+						{skill}
+					</Tag>
+				))}
 			</Row>
 		</div>
 	);
 }
+
+const createStyles = (theme: Theme) =>
+	styleSheet({
+		root: {
+			marginTop: theme.gap.block,
+		},
+	});

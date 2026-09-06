@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type { PropsWithChildren } from 'react';
 import { useMediaQuery } from '../hooks/useMediaQuery';
+import { FONT_FACES, FONT_FAMILY, fontSource } from './fontFaces';
 import { palettes } from './palettes';
 import type { Palette } from './palettes';
 import { tokens } from './tokens';
@@ -50,23 +51,17 @@ function persist(next: ThemePreference) {
 	}
 }
 
-function useLoadFont() {
+function useLoadFonts() {
 	useEffect(() => {
 		if (!('fonts' in document)) return;
-		let cancelled = false;
-		const face = new FontFace('Poppins', "url('/fonts/Poppins-Regular.ttf') format('truetype')", {
-			weight: '400',
-			style: 'normal',
-			display: 'swap',
+
+		const faces = FONT_FACES.map(({ weight, file }) => {
+			const face = new FontFace(FONT_FAMILY, fontSource(file), { weight, style: 'normal', display: 'swap' });
+			document.fonts.add(face);
+			return face;
 		});
-		face.load()
-			.then((loaded) => {
-				if (!cancelled) document.fonts.add(loaded);
-			})
-			.catch(() => undefined);
-		return () => {
-			cancelled = true;
-		};
+
+		return () => faces.forEach((face) => document.fonts.delete(face));
 	}, []);
 }
 
@@ -82,9 +77,8 @@ function useDocumentTheme(theme: Theme) {
 		body.style.margin = '0';
 		body.style.background = theme.color.bg;
 		body.style.color = theme.color.text;
-		body.style.fontFamily = theme.font.sans;
+		body.style.fontFamily = theme.font.family;
 		body.style.fontSize = theme.fontSize.base;
-		body.style.lineHeight = '1.65';
 		body.style.overflowX = 'clip';
 		body.style.setProperty('-webkit-font-smoothing', 'antialiased');
 		body.style.setProperty('-moz-osx-font-smoothing', 'grayscale');
@@ -94,10 +88,18 @@ function useDocumentTheme(theme: Theme) {
 	}, [theme]);
 }
 
-function useSelectionColor(theme: Theme) {
+function usePseudoElementStyles(theme: Theme) {
 	useEffect(() => {
 		const style = document.createElement('style');
-		style.textContent = `::selection{background:${theme.color.accentFill};color:${theme.color.onAccent}}`;
+		style.textContent = [
+			`::selection{background:${theme.color.accentFill};color:${theme.color.onAccent}}`,
+			`html{scrollbar-color:${theme.color.accentFill} ${theme.color.surface2}}`,
+			`::-webkit-scrollbar{width:12px;height:12px}`,
+			`::-webkit-scrollbar-track{background:${theme.color.surface2};border-radius:0}`,
+			`::-webkit-scrollbar-thumb{background:${theme.color.accentFill};border-radius:0;border:0}`,
+			`::-webkit-scrollbar-thumb:hover{background:${theme.color.accentFillHover}}`,
+			`::-webkit-scrollbar-corner{background:${theme.color.surface2}}`,
+		].join('');
 		document.head.append(style);
 		return () => style.remove();
 	}, [theme]);
@@ -129,9 +131,9 @@ export function ThemeProvider({ children }: PropsWithChildren) {
 		[name, reduceMotion],
 	);
 
-	useLoadFont();
+	useLoadFonts();
 	useDocumentTheme(theme);
-	useSelectionColor(theme);
+	usePseudoElementStyles(theme);
 
 	const cycle = useCallback(() => {
 		setPreference((previous) => {
