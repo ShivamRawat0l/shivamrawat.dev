@@ -1,78 +1,60 @@
-import { useState } from 'react';
-import { FaExternalLinkAlt, FaGithub, FaYoutube } from 'react-icons/fa';
-import { SiNpm } from 'react-icons/si';
-import type { IconType } from 'react-icons';
-import { Section } from '../layout/Section';
-import type { Project, ProjectLink } from '../../types/portfolio';
+import { useMemo } from 'react';
+import type { CSSProperties } from 'react';
+import { useTheme } from '../../theme/ThemeProvider';
+import type { Theme } from '../../theme/ThemeProvider';
+import type { Project } from '../../types/portfolio';
 import { getTechIcon } from '../../utils/techIcons';
+import { Section } from '../layout/Section';
+import { Card } from '../ui/Card';
+import { Heading3 } from '../ui/Heading3';
+import { Row } from '../ui/Row';
+import { Tag } from '../ui/Tag';
+import { ProjectLinks } from './ProjectLinks';
 
-type PersonalProjectsSectionProps = {
-	items: Project[];
-};
+type PersonalProjectsSectionProps = { items: Project[] };
 
-const linkIcons: Record<ProjectLink['label'], IconType> = {
-	GitHub: FaGithub,
-	npm: SiNpm,
-	YouTube: FaYoutube,
-	Website: FaExternalLinkAlt,
-};
-
-const PREVIEW_COUNT = 6;
+const createStyles = (theme: Theme) =>
+	Object.freeze({
+		grid: {
+			display: 'grid',
+			alignItems: 'stretch',
+			gap: theme.gap.stack,
+			gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 18rem), 1fr))',
+		} satisfies CSSProperties,
+		description: {
+			margin: 0,
+			color: theme.color.textMuted,
+			fontSize: theme.fontSize.sm,
+			lineHeight: 1.65,
+		} satisfies CSSProperties,
+	});
 
 export function PersonalProjectsSection({ items }: PersonalProjectsSectionProps) {
-	const [expanded, setExpanded] = useState(false);
-	const visible = expanded ? items : items.slice(0, PREVIEW_COUNT);
+	const theme = useTheme();
+	const styles = useMemo(() => createStyles(theme), [theme]);
 
 	return (
-		<Section
-			id="projects"
-			index="03"
-			title="Side projects"
-			subtitle="Libraries, tools and experiments I build outside client work.">
-			<div className="grid-3">
-				{visible.map((item) => (
-					<article key={item.title} className="card">
-						<h3>{item.title}</h3>
-						<p>{item.description}</p>
-						<div className="tags">
+		<Section id="projects" title="Side projects" subtitle="Libraries, tools and experiments I build outside client work.">
+			<div style={styles.grid}>
+				{items.map((item) => (
+					<Card key={item.title}>
+						<Heading3>{item.title}</Heading3>
+						<p style={styles.description}>{item.description}</p>
+						<Row>
 							{item.stack.map((stack) => {
 								const Icon = getTechIcon(stack);
 								return (
-									<span key={stack} className="tag">
+									<Tag key={stack}>
 										<Icon aria-hidden="true" />
 										{stack}
-									</span>
+									</Tag>
 								);
 							})}
-						</div>
-						{item.links?.length ? (
-							<div className="card-links">
-								{item.links.map((link) => {
-									const Icon = linkIcons[link.label];
-									return (
-										<a
-											key={link.label}
-											className="card-link"
-											href={link.url}
-											target="_blank"
-											rel="noreferrer">
-											<Icon aria-hidden="true" />
-											{link.label}
-										</a>
-									);
-								})}
-							</div>
-						) : null}
-					</article>
+						</Row>
+						{item.links?.length ? <ProjectLinks links={item.links} /> : null}
+					</Card>
 				))}
 			</div>
-			{items.length > PREVIEW_COUNT ? (
-				<div className="section-more">
-					<button type="button" className="btn" onClick={() => setExpanded((value) => !value)}>
-						{expanded ? 'Show fewer' : `Show all ${items.length} projects`}
-					</button>
-				</div>
-			) : null}
 		</Section>
 	);
 }

@@ -1,0 +1,2 @@
+node scripts/update-cloc.mjs
+git add README.md

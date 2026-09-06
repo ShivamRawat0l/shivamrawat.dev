@@ -1,42 +1,28 @@
-import { FaEnvelope, FaGithub, FaLinkedin, FaMedium } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaMedium } from 'react-icons/fa';
 import { SiLeetcode } from 'react-icons/si';
 import type { IconType } from 'react-icons';
 import type { SocialLink } from '../../types/portfolio';
+import { IconLink } from '../ui/IconLink';
+import { Row } from '../ui/Row';
 
 const iconMap: Record<string, IconType> = {
 	GitHub: FaGithub,
 	LinkedIn: FaLinkedin,
 	LeetCode: SiLeetcode,
 	Medium: FaMedium,
-	Email: FaEnvelope,
 };
 
-type SocialLinksProps = {
-	links: SocialLink[];
-	/** Email gets its own button in the hero, so it is dropped by default. */
-	exclude?: string[];
-};
+type SocialLinksProps = { links: SocialLink[] };
 
-export function SocialLinks({ links, exclude = ['Email'] }: SocialLinksProps) {
+export function SocialLinks({ links }: SocialLinksProps) {
 	return (
-		<div className="row">
+		<Row>
 			{links
-				.filter((link) => !exclude.includes(link.label))
+				.filter((link) => iconMap[link.label])
 				.map((link) => {
-					const Icon = iconMap[link.label] ?? FaGithub;
-					return (
-						<a
-							className="icon-link"
-							key={link.label}
-							href={link.url}
-							target="_blank"
-							rel="noreferrer"
-							title={link.label}
-							aria-label={link.label}>
-							<Icon aria-hidden="true" />
-						</a>
-					);
+					const Icon = iconMap[link.label];
+					return <IconLink key={link.label} href={link.url} label={link.label} icon={<Icon aria-hidden="true" />} />;
 				})}
-		</div>
+		</Row>
 	);
 }

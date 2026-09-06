@@ -1,28 +1,37 @@
-import { useReducedMotion } from 'motion/react';
+import { useMemo } from 'react';
+import type { CSSProperties } from 'react';
+import { useTheme } from '../../theme/ThemeProvider';
+import type { Theme } from '../../theme/ThemeProvider';
 import { getTechIcon } from '../../utils/techIcons';
+import { Row } from '../ui/Row';
+import { Tag } from '../ui/Tag';
 
-type SkillsStripProps = {
-	skills: string[];
-};
+type SkillsStripProps = { skills: string[] };
+
+const createStyles = (theme: Theme) =>
+	Object.freeze({
+		root: {
+			marginTop: theme.gap.block,
+		} satisfies CSSProperties,
+	});
 
 export function SkillsStrip({ skills }: SkillsStripProps) {
-	const reduceMotion = useReducedMotion();
-	// Three copies keep the -33% keyframe seamless; static layout needs only one.
-	const loop = reduceMotion ? skills : [...skills, ...skills, ...skills];
+	const theme = useTheme();
+	const styles = useMemo(() => createStyles(theme), [theme]);
 
 	return (
-		<div className="skills-strip container" aria-label="Core skills">
-			<ul className="skills-track">
-				{loop.map((skill, index) => {
+		<div aria-label="Core skills" style={styles.root}>
+			<Row>
+				{skills.map((skill) => {
 					const Icon = getTechIcon(skill);
 					return (
-						<li key={`${skill}-${index}`} aria-hidden={index >= skills.length}>
+						<Tag key={skill}>
 							<Icon aria-hidden="true" />
 							{skill}
-						</li>
+						</Tag>
 					);
 				})}
-			</ul>
+			</Row>
 		</div>
 	);
 }

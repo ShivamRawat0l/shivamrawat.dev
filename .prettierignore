@@ -1,0 +1,11 @@
+dist
+node_modules
+public
+.vite
+.claude
+*.tsbuildinfo
+package-lock.json
+
+# tsc -b artifacts, generated from vite.config.ts
+vite.config.js
+vite.config.d.ts

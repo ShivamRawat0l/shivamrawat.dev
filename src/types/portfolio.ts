@@ -1,43 +1,29 @@
 export type ProjectLink = {
-    label: 'GitHub' | 'npm' | 'YouTube' | 'Website';
-    url: string;
+	label: 'GitHub' | 'npm' | 'YouTube' | 'Website';
+	url: string;
 };
 
 export type Experience = {
-    company: string;
-    role: string;
-    duration: string;
-    points: string[];
+	company: string;
+	role: string;
+	duration: string;
 };
 
 export type Project = {
-    title: string;
-    description: string;
-    /** Resume-style bullets (shown for professional projects on the site). */
-    points?: string[];
-    stack: string[];
-    links?: ProjectLink[];
-    image?: string;
+	title: string;
+	description: string;
+	points?: string[];
+	stack: string[];
+	links?: ProjectLink[];
 };
 
 export type Education = {
-    level: string;
-    school: string;
-    score: string;
-    year: string;
+	level: string;
+	school: string;
+	year: string;
 };
 
 export type SocialLink = {
-    label: string;
-    url: string;
-};
-
-export type BlogPost = {
-    title: string;
-    summary: string;
-    /** ISO date, e.g. '2026-02-14'. */
-    date: string;
-    url: string;
-    readingTime?: string;
-    tags?: string[];
+	label: string;
+	url: string;
 };

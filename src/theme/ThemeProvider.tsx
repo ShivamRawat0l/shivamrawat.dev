@@ -1,0 +1,157 @@
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import type { PropsWithChildren } from 'react';
+import { useMediaQuery } from '../hooks/useMediaQuery';
+import { palettes } from './palettes';
+import type { Palette } from './palettes';
+import { tokens } from './tokens';
+import type { Tokens } from './tokens';
+
+export type ThemePreference = 'system' | 'light' | 'dark';
+export type ThemeName = 'light' | 'dark';
+
+const STORAGE_KEY = 'theme';
+const DARK_QUERY = '(prefers-color-scheme: dark)';
+const ORDER: ThemePreference[] = ['system', 'light', 'dark'];
+
+export type Theme = Tokens & {
+	name: ThemeName;
+	color: Palette;
+};
+
+type ThemeContextValue = {
+	theme: Theme;
+	preference: ThemePreference;
+	cycle: () => void;
+};
+
+const ThemeContext = createContext<ThemeContextValue | null>(null);
+
+function readPreference(): ThemePreference {
+	try {
+		const saved = localStorage.getItem(STORAGE_KEY);
+		if (saved === 'light' || saved === 'dark') return saved;
+	} catch {
+		return 'system';
+	}
+	return 'system';
+}
+
+function readSystem(): ThemeName {
+	if (typeof window === 'undefined' || !window.matchMedia) return 'light';
+	return window.matchMedia(DARK_QUERY).matches ? 'dark' : 'light';
+}
+
+function persist(next: ThemePreference) {
+	try {
+		if (next === 'system') localStorage.removeItem(STORAGE_KEY);
+		else localStorage.setItem(STORAGE_KEY, next);
+	} catch {
+		return;
+	}
+}
+
+function useLoadFont() {
+	useEffect(() => {
+		if (!('fonts' in document)) return;
+		let cancelled = false;
+		const face = new FontFace('Poppins', "url('/fonts/Poppins-Regular.ttf') format('truetype')", {
+			weight: '400',
+			style: 'normal',
+			display: 'swap',
+		});
+		face.load()
+			.then((loaded) => {
+				if (!cancelled) document.fonts.add(loaded);
+			})
+			.catch(() => undefined);
+		return () => {
+			cancelled = true;
+		};
+	}, []);
+}
+
+function useDocumentTheme(theme: Theme) {
+	useEffect(() => {
+		const root = document.documentElement;
+		const { body } = document;
+
+		root.dataset.theme = theme.name;
+		root.style.colorScheme = theme.name;
+		root.style.background = theme.color.bg;
+
+		body.style.margin = '0';
+		body.style.background = theme.color.bg;
+		body.style.color = theme.color.text;
+		body.style.fontFamily = theme.font.sans;
+		body.style.fontSize = theme.fontSize.base;
+		body.style.lineHeight = '1.65';
+		body.style.overflowX = 'clip';
+		body.style.setProperty('-webkit-font-smoothing', 'antialiased');
+		body.style.setProperty('-moz-osx-font-smoothing', 'grayscale');
+
+		const meta = document.querySelector('meta[name="theme-color"]:not([media])');
+		if (meta) meta.setAttribute('content', theme.color.bg);
+	}, [theme]);
+}
+
+function useSelectionColor(theme: Theme) {
+	useEffect(() => {
+		const style = document.createElement('style');
+		style.textContent = `::selection{background:${theme.color.accentFill};color:${theme.color.onAccent}}`;
+		document.head.append(style);
+		return () => style.remove();
+	}, [theme]);
+}
+
+export function ThemeProvider({ children }: PropsWithChildren) {
+	const [preference, setPreference] = useState<ThemePreference>(readPreference);
+	const [system, setSystem] = useState<ThemeName>(readSystem);
+	const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+
+	useEffect(() => {
+		if (!window.matchMedia) return;
+		const query = window.matchMedia(DARK_QUERY);
+		const onChange = (event: MediaQueryListEvent) => setSystem(event.matches ? 'dark' : 'light');
+		setSystem(query.matches ? 'dark' : 'light');
+		query.addEventListener('change', onChange);
+		return () => query.removeEventListener('change', onChange);
+	}, []);
+
+	const name: ThemeName = preference === 'system' ? system : preference;
+
+	const theme = useMemo<Theme>(
+		() => ({
+			...tokens,
+			name,
+			color: palettes[name],
+			transition: reduceMotion ? { fast: '0ms', base: '0ms' } : tokens.transition,
+		}),
+		[name, reduceMotion],
+	);
+
+	useLoadFont();
+	useDocumentTheme(theme);
+	useSelectionColor(theme);
+
+	const cycle = useCallback(() => {
+		setPreference((previous) => {
+			const next = ORDER[(ORDER.indexOf(previous) + 1) % ORDER.length];
+			persist(next);
+			return next;
+		});
+	}, []);
+
+	const value = useMemo<ThemeContextValue>(() => ({ theme, preference, cycle }), [theme, preference, cycle]);
+
+	return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+}
+
+export function useThemeContext() {
+	const value = useContext(ThemeContext);
+	if (!value) throw new Error('useThemeContext must be used inside <ThemeProvider>');
+	return value;
+}
+
+export function useTheme(): Theme {
+	return useThemeContext().theme;
+}
