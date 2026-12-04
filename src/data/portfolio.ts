@@ -53,6 +53,7 @@ export const professionalProjects: Project[] = [
 			'Refactored the whole code base and fixed the bugs caused by AI.',
 			'Upgraded the React Native project to the latest version and migrated the old codebase with the help of AI.',
 			'Added live tracking functionality to follow the user through an entire ride.',
+			'Worked on the CarPlay and Android Auto integration so the app can be used straight from the car dashboard.',
 		],
 		stack: ['React Native', 'TypeScript', 'Maps'],
 	},

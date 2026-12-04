@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 import { motion } from 'motion/react';
-import { FaArrowRight, FaBriefcase, FaDownload, FaMapMarkerAlt, FaMobileAlt } from 'react-icons/fa';
+import { FaArrowRight, FaBriefcase, FaDownload, FaEnvelope, FaEye, FaMapMarkerAlt, FaMobileAlt } from 'react-icons/fa';
 import { profile, yearsOfExperience } from '../../data/portfolio';
+import { useVisitorCount } from '../../hooks/useVisitorCount';
 import { useTheme } from '../../theme/ThemeProvider';
 import type { Theme } from '../../theme/ThemeProvider';
 import { styleSheet } from '../../theme/styleSheet';
@@ -21,6 +22,7 @@ const fadeUp = {
 export function HeroSection({ links }: HeroSectionProps) {
 	const theme = useTheme();
 	const styles = useMemo(() => createStyles(theme), [theme]);
+	const visitors = useVisitorCount();
 
 	return (
 		<header id="top" style={styles.root}>
@@ -54,11 +56,18 @@ export function HeroSection({ links }: HeroSectionProps) {
 					<FaMobileAlt aria-hidden="true" />
 					iOS · Android · Web
 				</li>
+				{visitors !== null && (
+					<li style={styles.fact}>
+						<FaEye aria-hidden="true" />
+						{visitors.toLocaleString('en-IN')} {visitors === 1 ? 'visitor' : 'visitors'}
+					</li>
+				)}
 			</motion.ul>
 
 			<motion.div {...fadeUp} transition={{ duration: 0.45, delay: 0.2 }}>
 				<Row>
 					<Button as="a" href={`mailto:${profile.email}`} variant="solid">
+						<FaEnvelope aria-hidden="true" />
 						Get in touch
 						<FaArrowRight aria-hidden="true" />
 					</Button>
