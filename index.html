@@ -9,9 +9,6 @@
 			content="Shivam Rawat is a React Native and iOS engineer who builds fast, reliable mobile apps, from server driven UI to real-time chat, video calls and native modules." />
 		<meta name="theme-color" content="#f8faf4" media="(prefers-color-scheme: light)" />
 		<meta name="theme-color" content="#101310" media="(prefers-color-scheme: dark)" />
-		<!-- Real image files rather than an inline SVG data URI: Firefox-based browsers
-		     (Firefox, Zen) don't keep data-URI or <text>-based SVG icons for the URL bar
-		     and new-tab suggestions, so they showed a blank white page icon. -->
 		<link rel="icon" href="/favicon.ico" sizes="48x48" />
 		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
 		<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
@@ -29,25 +26,19 @@
 		<link rel="preload" href="/fonts/Poppins-Bold.woff2" as="font" type="font/woff2" crossorigin />
 		<link rel="preload" href="/fonts/Poppins-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
 
-		<!-- Painted before React mounts so the theme doesn't flash. The project has no
-		     stylesheet, so the page ground is set here and then handed over to
-		     ThemeProvider. Must stay in step with src/theme/: the OS is the baseline,
-		     and only an explicit light/dark choice is stored and allowed to override it. -->
 		<script>
-			(function () {
-				var dark = false;
+			(function applyThemeBeforeReactLoadsToAvoidFlash() {
+				var useDarkTheme = false;
 				try {
-					dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-					var saved = localStorage.getItem('theme-preference');
-					if (saved === 'light' || saved === 'dark') dark = saved === 'dark';
-				} catch (e) {
-					/* private mode or no matchMedia, so fall back to light */
-				}
+					useDarkTheme = window.matchMedia('(prefers-color-scheme: dark)').matches;
+					var savedThemePreference = localStorage.getItem('theme-preference');
+					if (savedThemePreference === 'light' || savedThemePreference === 'dark') useDarkTheme = savedThemePreference === 'dark';
+				} catch (keepOperatingSystemThemeWhenStorageIsBlocked) {}
 				var root = document.documentElement;
-				root.dataset.theme = dark ? 'dark' : 'light';
-				root.style.colorScheme = dark ? 'dark' : 'light';
-				root.style.background = dark ? '#101310' : '#f8faf4';
-				root.style.color = dark ? '#c3cabd' : '#353c32';
+				root.dataset.theme = useDarkTheme ? 'dark' : 'light';
+				root.style.colorScheme = useDarkTheme ? 'dark' : 'light';
+				root.style.background = useDarkTheme ? '#101310' : '#f8faf4';
+				root.style.color = useDarkTheme ? '#c3cabd' : '#353c32';
 			})();
 		</script>
 	</head>

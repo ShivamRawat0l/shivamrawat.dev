@@ -8,31 +8,31 @@ import type { Theme } from '../../theme/ThemeProvider';
 import { styleSheet } from '../../theme/styleSheet';
 
 type CopyTextProps = {
-	/** What lands on the clipboard. */
-	value: string;
-	/** What the reader sees; defaults to the value. */
-	children?: ReactNode;
-	/** Leading icon, e.g. an envelope. */
-	icon?: ReactNode;
-	/** What is being copied, for screen readers ("email address"). */
-	label: string;
+	textToCopy: string;
+	visibleText?: ReactNode;
+	leadingIcon?: ReactNode;
+	screenReaderName: string;
 };
 
-/** Link-styled button that copies its value and swaps the copy icon for a tick. */
-export function CopyText({ value, children, icon, label }: CopyTextProps) {
+export function CopyText({ textToCopy, visibleText = textToCopy, leadingIcon, screenReaderName }: CopyTextProps) {
 	const theme = useTheme();
 	const styles = useMemo(() => createStyles(theme), [theme]);
 	const { active, focused, bind } = useInteraction();
 	const { copied, copy } = useCopy();
-	const Status = copied ? FiCheck : FiCopy;
+	const CopyStatusIcon = copied ? FiCheck : FiCopy;
 
 	return (
-		<button type="button" onClick={() => copy(value)} title={`Copy ${label}`} {...bind} style={styles.root(active, focused)}>
-			{icon}
-			{children ?? value}
-			<Status aria-hidden="true" style={styles.status(copied)} />
-			<span role="status" style={styles.srOnly}>
-				{copied ? `Copied ${label}` : ''}
+		<button
+			type="button"
+			onClick={() => copy(textToCopy)}
+			title={`Copy ${screenReaderName}`}
+			{...bind}
+			style={styles.root(active, focused)}>
+			{leadingIcon}
+			{visibleText}
+			<CopyStatusIcon aria-hidden="true" style={styles.copyStatusIcon(copied)} />
+			<span role="status" style={styles.screenReaderOnly}>
+				{copied ? `Copied ${screenReaderName}` : ''}
 			</span>
 		</button>
 	);
@@ -57,12 +57,12 @@ const createStyles = (theme: Theme) =>
 			transition: `color ${theme.transition.fast}`,
 			...focusRing(focused, theme.color.accent),
 		}),
-		status: (copied: boolean): CSSProperties => ({
+		copyStatusIcon: (copied: boolean): CSSProperties => ({
 			width: 14,
 			height: 14,
 			color: copied ? theme.color.accent : theme.color.textMuted,
 		}),
-		srOnly: {
+		screenReaderOnly: {
 			position: 'absolute',
 			width: 1,
 			height: 1,

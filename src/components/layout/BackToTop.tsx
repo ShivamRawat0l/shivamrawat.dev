@@ -8,10 +8,8 @@ import { useTheme } from '../../theme/ThemeProvider';
 import type { Theme } from '../../theme/ThemeProvider';
 import { styleSheet } from '../../theme/styleSheet';
 
-// Shown once the hero is mostly out of view.
-const SHOW_AFTER = 600;
-// Height of the compact section strip pinned to the bottom, so the button sits above it.
-const STRIP_HEIGHT = 56;
+const SCROLL_DISTANCE_BEFORE_SHOWING = 600;
+const BOTTOM_SECTION_STRIP_HEIGHT_ON_SMALL_SCREENS = 56;
 
 export function BackToTop() {
 	const theme = useTheme();
@@ -21,7 +19,7 @@ export function BackToTop() {
 	const [visible, setVisible] = useState(false);
 
 	useEffect(() => {
-		const onScroll = () => setVisible(window.scrollY > SHOW_AFTER);
+		const onScroll = () => setVisible(window.scrollY > SCROLL_DISTANCE_BEFORE_SHOWING);
 		onScroll();
 		window.addEventListener('scroll', onScroll, { passive: true });
 		return () => window.removeEventListener('scroll', onScroll);
@@ -59,7 +57,7 @@ const createStyles = (theme: Theme) =>
 		root: (compact: boolean, active: boolean, focused: boolean): CSSProperties => ({
 			position: 'fixed',
 			right: theme.layout.edge,
-			bottom: compact ? `calc(${STRIP_HEIGHT + theme.space[3]}px + env(safe-area-inset-bottom, 0px))` : theme.layout.edge,
+			bottom: compact ? `calc(${BOTTOM_SECTION_STRIP_HEIGHT_ON_SMALL_SCREENS + theme.space[3]}px + env(safe-area-inset-bottom, 0px))` : theme.layout.edge,
 			zIndex: 45,
 			display: 'grid',
 			placeItems: 'center',
@@ -68,7 +66,7 @@ const createStyles = (theme: Theme) =>
 			padding: 0,
 			boxSizing: 'border-box',
 			borderRadius: theme.radius.full,
-			border: `1px solid ${active ? theme.color.borderStrong : theme.color.border}`,
+			border: `1px solid ${active ? theme.color.controlBorder : theme.color.border}`,
 			background: active ? theme.color.surfaceHover : theme.color.surface,
 			color: active ? theme.color.accent : theme.color.textMuted,
 			fontFamily: 'inherit',

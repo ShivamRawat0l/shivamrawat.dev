@@ -10,9 +10,8 @@ import type { Tokens } from './tokens';
 export type ThemePreference = 'system' | 'light' | 'dark';
 export type ThemeName = 'light' | 'dark';
 
-// Renamed from 'theme': the old light/dark toggle saved a choice there, which kept
-// earlier visitors pinned to it. A new key puts everyone back on the system theme.
 const STORAGE_KEY = 'theme-preference';
+const LEGACY_STORAGE_KEY_FROM_OLD_TOGGLE = 'theme';
 const DARK_QUERY = '(prefers-color-scheme: dark)';
 const ORDER: ThemePreference[] = ['system', 'light', 'dark'];
 
@@ -31,7 +30,7 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 function readPreference(): ThemePreference {
 	try {
-		localStorage.removeItem('theme');
+		localStorage.removeItem(LEGACY_STORAGE_KEY_FROM_OLD_TOGGLE);
 		const saved = localStorage.getItem(STORAGE_KEY);
 		if (saved === 'light' || saved === 'dark') return saved;
 	} catch {
@@ -80,7 +79,7 @@ function useDocumentTheme(theme: Theme) {
 		body.style.margin = '0';
 		body.style.background = theme.color.bg;
 		body.style.color = theme.color.textBody;
-		body.style.fontFamily = theme.font.family;
+		body.style.fontFamily = theme.font.bodyFamily;
 		body.style.fontSize = theme.fontSize.base;
 		body.style.lineHeight = '1.7';
 		body.style.overflowX = 'clip';
@@ -97,12 +96,12 @@ function usePseudoElementStyles(theme: Theme) {
 		const style = document.createElement('style');
 		style.textContent = [
 			`::selection{background:${theme.color.accentFill};color:${theme.color.onAccent}}`,
-			`html{scrollbar-color:${theme.color.accentFill} ${theme.color.surface2}}`,
+			`html{scrollbar-color:${theme.color.accentFill} ${theme.color.subtleBackground}}`,
 			`::-webkit-scrollbar{width:12px;height:12px}`,
-			`::-webkit-scrollbar-track{background:${theme.color.surface2};border-radius:0}`,
+			`::-webkit-scrollbar-track{background:${theme.color.subtleBackground};border-radius:0}`,
 			`::-webkit-scrollbar-thumb{background:${theme.color.accentFill};border-radius:0;border:0}`,
 			`::-webkit-scrollbar-thumb:hover{background:${theme.color.accentFillHover}}`,
-			`::-webkit-scrollbar-corner{background:${theme.color.surface2}}`,
+			`::-webkit-scrollbar-corner{background:${theme.color.subtleBackground}}`,
 		].join('');
 		document.head.append(style);
 		return () => style.remove();

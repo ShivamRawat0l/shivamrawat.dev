@@ -24,7 +24,7 @@ export function SkillsStrip({ groups }: SkillsStripProps) {
 						<p style={styles.name}>{group.name}</p>
 						<div style={styles.chips}>
 							{group.items.map((skill) => (
-								<Tag key={skill} size="chip">
+								<Tag key={skill} variant="largeSkillChip">
 									<TechIcon name={skill} />
 									{skill}
 								</Tag>
@@ -46,7 +46,7 @@ const createStyles = (theme: Theme) =>
 			padding: theme.space[5],
 			border: `1px solid ${theme.color.border}`,
 			borderRadius: theme.radius.card,
-			background: theme.color.control,
+			background: theme.color.controlBackground,
 		},
 		group: {
 			display: 'flex',

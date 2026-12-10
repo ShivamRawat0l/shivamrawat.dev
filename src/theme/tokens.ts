@@ -27,10 +27,8 @@ export const gap = {
 } as const;
 
 export const font = {
-	/** Body copy. */
-	family: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-	/** Headings, the name and the role line. */
-	display: "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+	bodyFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+	headingFamily: "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
 	thin: 100,
 	extralight: 200,
 	light: 300,
@@ -60,8 +58,7 @@ export const fontSize = {
 } as const;
 
 export const layout = {
-	/** Rail + content together. */
-	shellWidth: 1160,
+	railAndContentWidth: 1160,
 	maxWidth: 860,
 	gutter: 'clamp(1.125rem, 5vw, 2rem)',
 	sectionGap: 'clamp(4rem, 9vw, 6rem)',

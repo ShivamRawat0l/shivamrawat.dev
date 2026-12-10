@@ -21,7 +21,7 @@ export function SiteFooter() {
 const createStyles = (theme: Theme) =>
 	styleSheet({
 		root: {
-			maxWidth: theme.layout.shellWidth,
+			maxWidth: theme.layout.railAndContentWidth,
 			boxSizing: 'border-box',
 			margin: `${theme.layout.sectionGap} auto 0`,
 			padding: `28px ${theme.layout.gutter} 48px`,

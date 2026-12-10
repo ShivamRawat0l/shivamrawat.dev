@@ -1,33 +1,35 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-/** Copies text to the clipboard and reports `copied` for a short moment afterwards. */
-export function useCopy(resetAfter = 1800) {
-	const [copied, setCopied] = useState(false);
-	const timer = useRef<number | undefined>(undefined);
+function copyWithHiddenTextareaForOlderBrowsers(text: string) {
+	const hiddenTextarea = document.createElement('textarea');
+	hiddenTextarea.value = text;
+	hiddenTextarea.setAttribute('readonly', '');
+	hiddenTextarea.style.position = 'fixed';
+	hiddenTextarea.style.opacity = '0';
+	document.body.append(hiddenTextarea);
+	hiddenTextarea.select();
+	document.execCommand('copy');
+	hiddenTextarea.remove();
+}
 
-	useEffect(() => () => window.clearTimeout(timer.current), []);
+export function useCopy(showCopiedForMs = 1800) {
+	const [copied, setCopied] = useState(false);
+	const hideCopiedTimer = useRef<number | undefined>(undefined);
+
+	useEffect(() => () => window.clearTimeout(hideCopiedTimer.current), []);
 
 	const copy = useCallback(
 		async (text: string) => {
 			try {
 				await navigator.clipboard.writeText(text);
 			} catch {
-				// Older browsers / insecure contexts: fall back to a hidden textarea.
-				const area = document.createElement('textarea');
-				area.value = text;
-				area.setAttribute('readonly', '');
-				area.style.position = 'fixed';
-				area.style.opacity = '0';
-				document.body.append(area);
-				area.select();
-				document.execCommand('copy');
-				area.remove();
+				copyWithHiddenTextareaForOlderBrowsers(text);
 			}
 			setCopied(true);
-			window.clearTimeout(timer.current);
-			timer.current = window.setTimeout(() => setCopied(false), resetAfter);
+			window.clearTimeout(hideCopiedTimer.current);
+			hideCopiedTimer.current = window.setTimeout(() => setCopied(false), showCopiedForMs);
 		},
-		[resetAfter],
+		[showCopiedForMs],
 	);
 
 	return { copied, copy };

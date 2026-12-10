@@ -52,7 +52,7 @@ const createStyles = (theme: Theme) =>
 			padding: 0,
 			boxSizing: 'border-box',
 			borderRadius: theme.radius.full,
-			border: `1px solid ${active ? theme.color.borderStrong : theme.color.border}`,
+			border: `1px solid ${active ? theme.color.controlBorder : theme.color.border}`,
 			background: active ? theme.color.surfaceHover : theme.color.surface,
 			color: active ? theme.color.text : theme.color.textMuted,
 			fontFamily: 'inherit',

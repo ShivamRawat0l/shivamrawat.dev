@@ -38,7 +38,7 @@ const createStyles = (theme: Theme) =>
 		},
 		title: {
 			margin: 0,
-			fontFamily: theme.font.display,
+			fontFamily: theme.font.headingFamily,
 			fontSize: theme.fontSize.h2,
 			fontWeight: theme.font.semibold,
 			letterSpacing: '-0.01em',

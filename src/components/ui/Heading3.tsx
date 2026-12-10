@@ -17,7 +17,7 @@ const createStyles = (theme: Theme) =>
 	styleSheet({
 		root: {
 			margin: 0,
-			fontFamily: theme.font.display,
+			fontFamily: theme.font.headingFamily,
 			fontSize: theme.fontSize.h3,
 			fontWeight: theme.font.semibold,
 			lineHeight: 1.4,
@@ -25,7 +25,7 @@ const createStyles = (theme: Theme) =>
 		},
 		large: {
 			margin: 0,
-			fontFamily: theme.font.display,
+			fontFamily: theme.font.headingFamily,
 			fontSize: theme.fontSize.h3Large,
 			fontWeight: theme.font.semibold,
 			lineHeight: 1.35,

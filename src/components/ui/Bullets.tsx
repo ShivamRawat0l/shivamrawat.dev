@@ -34,7 +34,7 @@ const createStyles = (theme: Theme) =>
 		item: {
 			position: 'relative',
 			paddingLeft: 20,
-			color: theme.color.textSoft,
+			color: theme.color.secondaryText,
 			fontSize: theme.fontSize.control,
 			lineHeight: 1.65,
 		},

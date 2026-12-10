@@ -42,7 +42,7 @@ export function App() {
 			<ThemeButton />
 			<BackToTop />
 
-			<div style={styles.shell}>
+			<div style={styles.centredRailAndContent}>
 				<SectionRail active={active} onNavigate={navigate} />
 
 				<main id="main" style={styles.main}>
@@ -63,14 +63,12 @@ export function App() {
 
 const createStyles = (theme: Theme) =>
 	styleSheet({
-		// On small screens the rail turns into a fixed strip at the bottom, so leave room for it.
-		page: (compact: boolean): CSSProperties => ({
+		page: (leaveRoomForBottomSectionStrip: boolean): CSSProperties => ({
 			minHeight: '100dvh',
-			paddingBottom: compact ? theme.gap.block + theme.gap.stack : 0,
+			paddingBottom: leaveRoomForBottomSectionStrip ? theme.gap.block + theme.gap.stack : 0,
 		}),
-		// Rail and content share one centred container, as in the design.
-		shell: {
-			maxWidth: theme.layout.shellWidth,
+		centredRailAndContent: {
+			maxWidth: theme.layout.railAndContentWidth,
 			margin: '0 auto',
 			boxSizing: 'border-box',
 			padding: `56px ${theme.layout.gutter} 0`,

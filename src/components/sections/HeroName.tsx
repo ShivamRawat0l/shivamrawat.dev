@@ -23,7 +23,7 @@ const createStyles = (theme: Theme) =>
 	styleSheet({
 		name: {
 			margin: 0,
-			fontFamily: theme.font.display,
+			fontFamily: theme.font.headingFamily,
 			fontSize: theme.fontSize.display,
 			fontWeight: theme.font.bold,
 			lineHeight: 1.05,
@@ -32,7 +32,7 @@ const createStyles = (theme: Theme) =>
 		},
 		hindi: {
 			margin: '8px 0 0',
-			fontFamily: theme.font.display,
+			fontFamily: theme.font.headingFamily,
 			fontSize: '1.25rem',
 			fontWeight: theme.font.medium,
 			color: theme.color.textFaint,

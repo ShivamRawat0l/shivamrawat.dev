@@ -23,8 +23,8 @@ export function ExperienceSection({ items }: ExperienceSectionProps) {
 			<ol style={styles.list}>
 				{items.map((item) => (
 					<li key={`${item.company}-${item.role}`} style={styles.item}>
-						<span aria-hidden="true" style={styles.marker(Boolean(item.current))} />
-						<Label accent={item.current}>{item.duration}</Label>
+						<span aria-hidden="true" style={styles.timelineDot(Boolean(item.current))} />
+						<Label highlighted={item.current}>{item.duration}</Label>
 						<div style={styles.role}>
 							<Heading3>{item.role}</Heading3>
 						</div>
@@ -50,9 +50,8 @@ const createStyles = (theme: Theme) =>
 		item: {
 			position: 'relative',
 		},
-		// The current role gets a filled dot; past roles a hollow ring. Both sit on the line.
-		marker: (current: boolean): CSSProperties =>
-			current
+		timelineDot: (isCurrentRole: boolean): CSSProperties =>
+			isCurrentRole
 				? {
 						position: 'absolute',
 						left: -36,
@@ -72,13 +71,13 @@ const createStyles = (theme: Theme) =>
 						boxSizing: 'border-box',
 						borderRadius: theme.radius.full,
 						background: theme.color.bg,
-						border: `2px solid ${theme.color.marker}`,
+						border: `2px solid ${theme.color.timelineRing}`,
 					},
 		role: {
 			marginTop: 4,
 		},
 		company: {
 			margin: 0,
-			color: theme.color.textSoft,
+			color: theme.color.secondaryText,
 		},
 	});

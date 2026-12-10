@@ -29,12 +29,12 @@ export function EducationSection({ items }: EducationSectionProps) {
 					</Card>
 				))}
 
-				<Card accent gap={12}>
+				<Card greenTinted gap={12}>
 					<h3 style={styles.heading}>Let's work together</h3>
 					<p style={styles.copy}>I'm looking for mobile roles in React Native or iOS. Drop me an email or give me a call.</p>
 					<div style={styles.links}>
-						<CopyText value={profile.email} label="email address" icon={<FaEnvelope aria-hidden="true" />} />
-						<CopyText value={profile.phone} label="phone number" icon={<FaPhoneAlt aria-hidden="true" />} />
+						<CopyText textToCopy={profile.email} screenReaderName="email address" leadingIcon={<FaEnvelope aria-hidden="true" />} />
+						<CopyText textToCopy={profile.phone} screenReaderName="phone number" leadingIcon={<FaPhoneAlt aria-hidden="true" />} />
 						<TextLink href={profile.github} size={theme.fontSize.control}>
 							<FaGithub aria-hidden="true" />
 							{profile.githubHandle}
@@ -56,11 +56,11 @@ const createStyles = (theme: Theme) =>
 		},
 		school: {
 			margin: 0,
-			color: theme.color.textSoft,
+			color: theme.color.secondaryText,
 		},
 		heading: {
 			margin: 0,
-			fontFamily: theme.font.display,
+			fontFamily: theme.font.headingFamily,
 			fontSize: '1.5rem',
 			fontWeight: theme.font.semibold,
 			lineHeight: 1.3,

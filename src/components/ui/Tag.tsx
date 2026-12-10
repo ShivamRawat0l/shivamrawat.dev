@@ -5,14 +5,13 @@ import { useTheme } from '../../theme/ThemeProvider';
 import type { Theme } from '../../theme/ThemeProvider';
 import { styleSheet } from '../../theme/styleSheet';
 
-/** `chip` = the larger skill chips, `tag` = the small stack tags on cards. */
-type TagProps = PropsWithChildren<{ size?: 'chip' | 'tag' }>;
+type TagProps = PropsWithChildren<{ variant?: 'largeSkillChip' | 'smallStackTag' }>;
 
-export function Tag({ children, size = 'tag' }: TagProps) {
+export function Tag({ children, variant = 'smallStackTag' }: TagProps) {
 	const theme = useTheme();
 	const styles = useMemo(() => createStyles(theme), [theme]);
 	const { hovered, bind } = useInteraction();
-	const chip = size === 'chip';
+	const chip = variant === 'largeSkillChip';
 
 	return (
 		<span
@@ -32,9 +31,9 @@ const createStyles = (theme: Theme) =>
 			gap: chip ? 7 : theme.gap.icon,
 			padding: chip ? '5px 12px' : '3px 10px',
 			borderRadius: theme.radius.full,
-			background: hovered ? theme.color.surfaceHover : theme.color.surface2,
+			background: hovered ? theme.color.surfaceHover : theme.color.subtleBackground,
 			border: `1px solid ${hovered ? theme.color.borderHover : theme.color.border}`,
-			color: chip ? theme.color.textControl : theme.color.textSoft,
+			color: chip ? theme.color.controlText : theme.color.secondaryText,
 			fontSize: chip ? theme.fontSize.chip : theme.fontSize.tag,
 			lineHeight: chip ? 1.5 : 1.6,
 			whiteSpace: 'nowrap',

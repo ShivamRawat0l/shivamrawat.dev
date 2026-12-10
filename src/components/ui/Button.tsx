@@ -61,16 +61,16 @@ const createStyles = (theme: Theme) =>
 					? theme.color.accentFillHover
 					: theme.color.accentFill
 				: size === 'lg'
-					? theme.color.control
-					: theme.color.surface2,
+					? theme.color.controlBackground
+					: theme.color.subtleBackground,
 			borderColor: solid
 				? active
 					? theme.color.accentFillHover
 					: theme.color.accentFill
 				: active
 					? theme.color.accentFill
-					: theme.color.borderStrong,
-			color: solid ? theme.color.onAccent : active ? theme.color.text : theme.color.textControl,
+					: theme.color.controlBorder,
+			color: solid ? theme.color.onAccent : active ? theme.color.text : theme.color.controlText,
 			transition: `background ${theme.transition.fast}, border-color ${theme.transition.fast}, color ${theme.transition.fast}`,
 			...focusRing(focused, theme.color.accent),
 		}),
