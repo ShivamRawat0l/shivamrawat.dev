@@ -5,13 +5,13 @@ import { useTheme } from '../../theme/ThemeProvider';
 import type { Theme } from '../../theme/ThemeProvider';
 import { styleSheet } from '../../theme/styleSheet';
 
-type TagProps = PropsWithChildren<{ variant?: 'largeSkillChip' | 'smallStackTag' }>;
+type TagProps = PropsWithChildren<{ size?: 'large' | 'small' }>;
 
-export function Tag({ children, variant = 'smallStackTag' }: TagProps) {
+export function Tag({ children, size = 'small' }: TagProps) {
 	const theme = useTheme();
 	const styles = useMemo(() => createStyles(theme), [theme]);
 	const { hovered, bind } = useInteraction();
-	const chip = variant === 'largeSkillChip';
+	const chip = size === 'large';
 
 	return (
 		<span

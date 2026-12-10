@@ -60,7 +60,7 @@ const createStyles = (theme: Theme) =>
 						height: 14,
 						borderRadius: theme.radius.full,
 						background: theme.color.accentFill,
-						boxShadow: `0 0 0 5px ${theme.color.bg}`,
+						boxShadow: `0 0 0 5px ${theme.color.background}`,
 					}
 				: {
 						position: 'absolute',
@@ -70,7 +70,7 @@ const createStyles = (theme: Theme) =>
 						height: 12,
 						boxSizing: 'border-box',
 						borderRadius: theme.radius.full,
-						background: theme.color.bg,
+						background: theme.color.background,
 						border: `2px solid ${theme.color.timelineRing}`,
 					},
 		role: {

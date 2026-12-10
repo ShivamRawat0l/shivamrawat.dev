@@ -29,7 +29,7 @@ const createStyles = (theme: Theme) =>
 			padding: `${theme.space[2]}px ${theme.space[4]}px`,
 			borderRadius: theme.radius.md,
 			background: theme.color.text,
-			color: theme.color.bg,
+			color: theme.color.background,
 			fontSize: theme.fontSize.sm,
 			textDecoration: 'none',
 			transform: focused ? 'translateY(0)' : 'translateY(-200%)',

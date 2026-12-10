@@ -1,5 +1,5 @@
 export type Palette = {
-	bg: string;
+	background: string;
 	surface: string;
 	subtleBackground: string;
 	surfaceHover: string;
@@ -39,7 +39,7 @@ export type Palette = {
 const BRAND = '#9acd32';
 
 const lightPalette: Palette = {
-	bg: '#fdfefb',
+	background: '#fdfefb',
 	surface: '#ffffff',
 	subtleBackground: '#f4f7ee',
 	surfaceHover: '#f7faf2',
@@ -77,7 +77,7 @@ const lightPalette: Palette = {
 };
 
 const darkPalette: Palette = {
-	bg: '#101310',
+	background: '#101310',
 	surface: '#161a15',
 	subtleBackground: '#1b2019',
 	surfaceHover: '#1c211b',

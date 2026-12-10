@@ -76,7 +76,7 @@ export function HeroSection({ links }: HeroSectionProps) {
 				<Button onClick={() => copy(profile.email)} title="Copy email address">
 					{profile.email}
 					<CopyIcon aria-hidden="true" style={styles.copyIcon(copied)} />
-					<span role="status" style={styles.srOnly}>
+					<span role="status" style={styles.screenReaderOnly}>
 						{copied ? 'Copied email address' : ''}
 					</span>
 				</Button>
@@ -156,7 +156,7 @@ const createStyles = (theme: Theme) =>
 			height: 15,
 			color: copied ? theme.color.accent : theme.color.textMuted,
 		}),
-		srOnly: {
+		screenReaderOnly: {
 			position: 'absolute',
 			width: 1,
 			height: 1,

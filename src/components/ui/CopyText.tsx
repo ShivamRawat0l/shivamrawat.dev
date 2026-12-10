@@ -8,31 +8,25 @@ import type { Theme } from '../../theme/ThemeProvider';
 import { styleSheet } from '../../theme/styleSheet';
 
 type CopyTextProps = {
-	textToCopy: string;
-	visibleText?: ReactNode;
-	leadingIcon?: ReactNode;
-	screenReaderName: string;
+	value: string;
+	icon?: ReactNode;
+	label: string;
 };
 
-export function CopyText({ textToCopy, visibleText = textToCopy, leadingIcon, screenReaderName }: CopyTextProps) {
+export function CopyText({ value, icon, label }: CopyTextProps) {
 	const theme = useTheme();
 	const styles = useMemo(() => createStyles(theme), [theme]);
 	const { active, focused, bind } = useInteraction();
 	const { copied, copy } = useCopy();
-	const CopyStatusIcon = copied ? FiCheck : FiCopy;
+	const StatusIcon = copied ? FiCheck : FiCopy;
 
 	return (
-		<button
-			type="button"
-			onClick={() => copy(textToCopy)}
-			title={`Copy ${screenReaderName}`}
-			{...bind}
-			style={styles.root(active, focused)}>
-			{leadingIcon}
-			{visibleText}
-			<CopyStatusIcon aria-hidden="true" style={styles.copyStatusIcon(copied)} />
+		<button type="button" onClick={() => copy(value)} title={`Copy ${label}`} {...bind} style={styles.root(active, focused)}>
+			{icon}
+			{value}
+			<StatusIcon aria-hidden="true" style={styles.statusIcon(copied)} />
 			<span role="status" style={styles.screenReaderOnly}>
-				{copied ? `Copied ${screenReaderName}` : ''}
+				{copied ? `Copied ${label}` : ''}
 			</span>
 		</button>
 	);
@@ -57,7 +51,7 @@ const createStyles = (theme: Theme) =>
 			transition: `color ${theme.transition.fast}`,
 			...focusRing(focused, theme.color.accent),
 		}),
-		copyStatusIcon: (copied: boolean): CSSProperties => ({
+		statusIcon: (copied: boolean): CSSProperties => ({
 			width: 14,
 			height: 14,
 			color: copied ? theme.color.accent : theme.color.textMuted,

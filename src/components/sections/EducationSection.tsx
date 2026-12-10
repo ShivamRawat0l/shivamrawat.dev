@@ -33,8 +33,8 @@ export function EducationSection({ items }: EducationSectionProps) {
 					<h3 style={styles.heading}>Let's work together</h3>
 					<p style={styles.copy}>I'm looking for mobile roles in React Native or iOS. Drop me an email or give me a call.</p>
 					<div style={styles.links}>
-						<CopyText textToCopy={profile.email} screenReaderName="email address" leadingIcon={<FaEnvelope aria-hidden="true" />} />
-						<CopyText textToCopy={profile.phone} screenReaderName="phone number" leadingIcon={<FaPhoneAlt aria-hidden="true" />} />
+						<CopyText value={profile.email} label="email address" icon={<FaEnvelope aria-hidden="true" />} />
+						<CopyText value={profile.phone} label="phone number" icon={<FaPhoneAlt aria-hidden="true" />} />
 						<TextLink href={profile.github} size={theme.fontSize.control}>
 							<FaGithub aria-hidden="true" />
 							{profile.githubHandle}

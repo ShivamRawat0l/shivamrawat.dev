@@ -42,7 +42,7 @@ export function App() {
 			<ThemeButton />
 			<BackToTop />
 
-			<div style={styles.centredRailAndContent}>
+			<div style={styles.shell}>
 				<SectionRail active={active} onNavigate={navigate} />
 
 				<main id="main" style={styles.main}>
@@ -63,11 +63,11 @@ export function App() {
 
 const createStyles = (theme: Theme) =>
 	styleSheet({
-		page: (leaveRoomForBottomSectionStrip: boolean): CSSProperties => ({
+		page: (compact: boolean): CSSProperties => ({
 			minHeight: '100dvh',
-			paddingBottom: leaveRoomForBottomSectionStrip ? theme.gap.block + theme.gap.stack : 0,
+			paddingBottom: compact ? theme.gap.block + theme.gap.stack : 0,
 		}),
-		centredRailAndContent: {
+		shell: {
 			maxWidth: theme.layout.railAndContentWidth,
 			margin: '0 auto',
 			boxSizing: 'border-box',

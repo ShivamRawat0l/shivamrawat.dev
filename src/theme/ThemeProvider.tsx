@@ -11,7 +11,7 @@ export type ThemePreference = 'system' | 'light' | 'dark';
 export type ThemeName = 'light' | 'dark';
 
 const STORAGE_KEY = 'theme-preference';
-const LEGACY_STORAGE_KEY_FROM_OLD_TOGGLE = 'theme';
+const LEGACY_STORAGE_KEY = 'theme';
 const DARK_QUERY = '(prefers-color-scheme: dark)';
 const ORDER: ThemePreference[] = ['system', 'light', 'dark'];
 
@@ -30,7 +30,7 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 function readPreference(): ThemePreference {
 	try {
-		localStorage.removeItem(LEGACY_STORAGE_KEY_FROM_OLD_TOGGLE);
+		localStorage.removeItem(LEGACY_STORAGE_KEY);
 		const saved = localStorage.getItem(STORAGE_KEY);
 		if (saved === 'light' || saved === 'dark') return saved;
 	} catch {
@@ -74,10 +74,10 @@ function useDocumentTheme(theme: Theme) {
 
 		root.dataset.theme = theme.name;
 		root.style.colorScheme = theme.name;
-		root.style.background = theme.color.bg;
+		root.style.background = theme.color.background;
 
 		body.style.margin = '0';
-		body.style.background = theme.color.bg;
+		body.style.background = theme.color.background;
 		body.style.color = theme.color.textBody;
 		body.style.fontFamily = theme.font.bodyFamily;
 		body.style.fontSize = theme.fontSize.base;
@@ -87,7 +87,7 @@ function useDocumentTheme(theme: Theme) {
 		body.style.setProperty('-moz-osx-font-smoothing', 'grayscale');
 
 		const meta = document.querySelector('meta[name="theme-color"]:not([media])');
-		if (meta) meta.setAttribute('content', theme.color.bg);
+		if (meta) meta.setAttribute('content', theme.color.background);
 	}, [theme]);
 }
 
