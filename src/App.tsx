@@ -1,8 +1,9 @@
 import { useCallback, useMemo } from 'react';
 import type { CSSProperties } from 'react';
-import { education, experiences, personalProjects, professionalProjects, skills, socialLinks } from './data/portfolio';
+import { education, experiences, personalProjects, professionalProjects, skillGroups, socialLinks } from './data/portfolio';
 import { useActiveSection } from './hooks/useActiveSection';
 import { useMaxWidth } from './hooks/useMediaQuery';
+import { BackToTop } from './components/layout/BackToTop';
 import { RAIL_IDS } from './components/layout/railItems';
 import { SectionRail } from './components/layout/SectionRail';
 import { SiteFooter } from './components/layout/SiteFooter';
@@ -36,47 +37,50 @@ export function App() {
 	}, []);
 
 	return (
-		<div style={styles.shell}>
+		<div style={styles.page(compact)}>
 			<SkipLink targetId="main" />
 			<ThemeButton />
-			<SectionRail active={active} onNavigate={navigate} />
+			<BackToTop />
 
-			<div style={styles.column(compact)}>
-				<div style={styles.content}>
-					<main id="main">
-						<HeroSection links={socialLinks} />
-						<SkillsStrip skills={skills} />
-						<ExperienceSection items={experiences} />
-						<ProjectsSection items={professionalProjects} />
-						<PersonalProjectsSection items={personalProjects} />
-						<BlogSection archiveUrl={mediumUrl} />
-						<EducationSection items={education} />
-					</main>
+			<div style={styles.shell}>
+				<SectionRail active={active} onNavigate={navigate} />
 
-					<SiteFooter />
-				</div>
+				<main id="main" style={styles.main}>
+					<HeroSection links={socialLinks} />
+					<SkillsStrip groups={skillGroups} />
+					<ExperienceSection items={experiences} />
+					<ProjectsSection items={professionalProjects} />
+					<PersonalProjectsSection items={personalProjects} />
+					<BlogSection archiveUrl={mediumUrl} />
+					<EducationSection items={education} />
+				</main>
 			</div>
+
+			<SiteFooter />
 		</div>
 	);
 }
 
 const createStyles = (theme: Theme) =>
 	styleSheet({
-		shell: {
-			display: 'flex',
-			alignItems: 'flex-start',
+		// On small screens the rail turns into a fixed strip at the bottom, so leave room for it.
+		page: (compact: boolean): CSSProperties => ({
 			minHeight: '100dvh',
-		},
-		column: (compact: boolean): CSSProperties => ({
-			flex: 1,
-			minWidth: 0,
-			display: 'flex',
-			justifyContent: 'center',
-			paddingInline: theme.layout.gutter,
 			paddingBottom: compact ? theme.gap.block + theme.gap.stack : 0,
 		}),
-		content: {
-			width: '100%',
+		// Rail and content share one centred container, as in the design.
+		shell: {
+			maxWidth: theme.layout.shellWidth,
+			margin: '0 auto',
+			boxSizing: 'border-box',
+			padding: `56px ${theme.layout.gutter} 0`,
+			display: 'flex',
+			alignItems: 'flex-start',
+			gap: theme.layout.railGap,
+		},
+		main: {
+			flex: 1,
+			minWidth: 0,
 			maxWidth: theme.layout.maxWidth,
 		},
 	});

@@ -17,16 +17,18 @@ const createStyles = (theme: Theme) =>
 	styleSheet({
 		root: {
 			margin: 0,
+			fontFamily: theme.font.display,
 			fontSize: theme.fontSize.h3,
 			fontWeight: theme.font.semibold,
-			lineHeight: 1.35,
+			lineHeight: 1.4,
 			color: theme.color.text,
 		},
 		large: {
 			margin: 0,
+			fontFamily: theme.font.display,
 			fontSize: theme.fontSize.h3Large,
 			fontWeight: theme.font.semibold,
-			lineHeight: 1.25,
+			lineHeight: 1.35,
 			color: theme.color.text,
 		},
 	});

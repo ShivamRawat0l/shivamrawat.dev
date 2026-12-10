@@ -6,7 +6,7 @@
 		<title>Shivam Rawat: Senior React Native Engineer</title>
 		<meta
 			name="description"
-			content="Shivam Rawat is a React Native and iOS engineer building fast, reliable mobile products — server-driven UI, real-time messaging and video, and reusable native modules." />
+			content="Shivam Rawat is a React Native and iOS engineer who builds fast, reliable mobile apps, from server driven UI to real-time chat, video calls and native modules." />
 		<meta name="theme-color" content="#f8faf4" media="(prefers-color-scheme: light)" />
 		<meta name="theme-color" content="#101310" media="(prefers-color-scheme: dark)" />
 		<!-- Real image files rather than an inline SVG data URI: Firefox-based browsers
@@ -25,8 +25,9 @@
 		<meta property="og:url" content="https://shivamrawat.dev" />
 		<meta name="twitter:card" content="summary" />
 
-		<link rel="preload" href="/fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin />
-		<link rel="preload" href="/fonts/Poppins-Black.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/Poppins-Bold.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/Poppins-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
 
 		<!-- Painted before React mounts so the theme doesn't flash. The project has no
 		     stylesheet, so the page ground is set here and then handed over to
@@ -37,16 +38,16 @@
 				var dark = false;
 				try {
 					dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-					var saved = localStorage.getItem('theme');
+					var saved = localStorage.getItem('theme-preference');
 					if (saved === 'light' || saved === 'dark') dark = saved === 'dark';
 				} catch (e) {
-					/* private mode or no matchMedia — fall back to light */
+					/* private mode or no matchMedia, so fall back to light */
 				}
 				var root = document.documentElement;
 				root.dataset.theme = dark ? 'dark' : 'light';
 				root.style.colorScheme = dark ? 'dark' : 'light';
 				root.style.background = dark ? '#101310' : '#f8faf4';
-				root.style.color = dark ? '#eef2e9' : '#151a13';
+				root.style.color = dark ? '#c3cabd' : '#353c32';
 			})();
 		</script>
 	</head>

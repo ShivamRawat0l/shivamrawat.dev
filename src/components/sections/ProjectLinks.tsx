@@ -1,16 +1,17 @@
-import { FaExternalLinkAlt, FaGithub, FaYoutube } from 'react-icons/fa';
+import { FaApple, FaExternalLinkAlt, FaGithub, FaGooglePlay, FaYoutube } from 'react-icons/fa';
 import { SiNpm } from 'react-icons/si';
 import type { IconType } from 'react-icons';
 import { useTheme } from '../../theme/ThemeProvider';
 import type { ProjectLink } from '../../types/portfolio';
-import { Row } from '../ui/Row';
-import { TextLink } from '../ui/TextLink';
+import { Button } from '../ui/Button';
 
-const linkIcons: Record<ProjectLink['label'], IconType> = {
-	GitHub: FaGithub,
-	npm: SiNpm,
-	YouTube: FaYoutube,
-	Website: FaExternalLinkAlt,
+export const linkIcons: Record<ProjectLink['label'], { icon: IconType; color?: string }> = {
+	GitHub: { icon: FaGithub },
+	npm: { icon: SiNpm, color: '#cb3837' },
+	YouTube: { icon: FaYoutube, color: '#ff3d3d' },
+	Website: { icon: FaExternalLinkAlt },
+	'App Store': { icon: FaApple },
+	'Play Store': { icon: FaGooglePlay, color: '#34a853' },
 };
 
 type ProjectLinksProps = { links: ProjectLink[] };
@@ -19,16 +20,17 @@ export function ProjectLinks({ links }: ProjectLinksProps) {
 	const theme = useTheme();
 
 	return (
-		<Row gap={theme.gap.content}>
+		<div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 4 }}>
 			{links.map((link) => {
-				const Icon = linkIcons[link.label];
+				const { icon: Icon, color } = linkIcons[link.label];
+				const tint = color ?? (link.label === 'Website' ? theme.color.accent : undefined);
 				return (
-					<TextLink key={link.label} href={link.url}>
-						<Icon aria-hidden="true" />
+					<Button key={link.url} as="a" size="sm" href={link.url} target="_blank" rel="noreferrer">
+						<Icon aria-hidden="true" color={tint} />
 						{link.label}
-					</TextLink>
+					</Button>
 				);
 			})}
-		</Row>
+		</div>
 	);
 }

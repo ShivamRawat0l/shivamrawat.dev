@@ -1,5 +1,7 @@
 export const radius = {
+	sm: 10,
 	md: 16,
+	card: 20,
 	lg: 24,
 	full: 999,
 } as const;
@@ -25,7 +27,10 @@ export const gap = {
 } as const;
 
 export const font = {
-	family: "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+	/** Body copy. */
+	family: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+	/** Headings, the name and the role line. */
+	display: "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
 	thin: 100,
 	extralight: 200,
 	light: 300,
@@ -39,21 +44,30 @@ export const font = {
 
 export const fontSize = {
 	xs: '0.75rem',
+	tag: '0.78125rem',
+	label: '0.8125rem',
+	chip: '0.84375rem',
 	sm: '0.875rem',
+	control: '0.9375rem',
+	card: '0.96875rem',
 	base: '1rem',
 	lg: '1.0625rem',
-	h3: '1.0625rem',
-	h3Large: '1.375rem',
-	h2: 'clamp(1.5rem, 3vw, 1.875rem)',
-	display: 'clamp(3.25rem, 10.5vw, 6rem)',
+	h3: '1.1875rem',
+	h3Large: '1.3125rem',
+	role: 'clamp(1.1875rem, 2.4vw, 1.375rem)',
+	h2: 'clamp(1.625rem, 3.4vw, 2rem)',
+	display: 'clamp(2.75rem, 8vw, 4.5rem)',
 } as const;
 
 export const layout = {
-	maxWidth: 1000,
+	/** Rail + content together. */
+	shellWidth: 1160,
+	maxWidth: 860,
 	gutter: 'clamp(1.125rem, 5vw, 2rem)',
-	sectionGap: 'clamp(4.5rem, 11vw, 7.5rem)',
+	sectionGap: 'clamp(4rem, 9vw, 6rem)',
 	edge: space[5],
-	railWidth: 208,
+	railWidth: 200,
+	railGap: space[7],
 	railBreakpoint: 960,
 } as const;
 

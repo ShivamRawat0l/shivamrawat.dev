@@ -30,7 +30,7 @@ export function ThemeButton() {
 			type="button"
 			onClick={cycle}
 			title={LABEL[preference]}
-			aria-label={`${LABEL[preference]} — click to change`}
+			aria-label={`${LABEL[preference]}, click to change`}
 			{...bind}
 			style={styles.root(active, focused)}>
 			<Icon aria-hidden="true" />

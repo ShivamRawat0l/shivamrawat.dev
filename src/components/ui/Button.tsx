@@ -6,17 +6,20 @@ import type { Theme } from '../../theme/ThemeProvider';
 import { styleSheet } from '../../theme/styleSheet';
 
 type Variant = 'solid' | 'outline';
+type Size = 'lg' | 'md' | 'sm';
 
-type CommonProps = PropsWithChildren<{ variant?: Variant }>;
+type CommonProps = PropsWithChildren<{ variant?: Variant; size?: Size }>;
 type ButtonAsLink = CommonProps & AnchorHTMLAttributes<HTMLAnchorElement> & { as: 'a' };
 type ButtonAsButton = CommonProps & ButtonHTMLAttributes<HTMLButtonElement> & { as?: 'button' };
 
+const HEIGHT: Record<Size, number> = { lg: 46, md: 44, sm: 38 };
+
 export function Button(props: ButtonAsLink | ButtonAsButton) {
-	const { variant = 'outline', children, ...rest } = props;
+	const { variant = 'outline', size = 'lg', children, ...rest } = props;
 	const theme = useTheme();
 	const styles = useMemo(() => createStyles(theme), [theme]);
 	const { active, focused, bind } = useInteraction();
-	const style = styles.root(variant === 'solid', active, focused);
+	const style = styles.root(variant === 'solid', size, active, focused);
 
 	if (rest.as === 'a' || 'href' in rest) {
 		const { as: _as, ...anchorProps } = rest as ButtonAsLink;
@@ -37,34 +40,38 @@ export function Button(props: ButtonAsLink | ButtonAsButton) {
 
 const createStyles = (theme: Theme) =>
 	styleSheet({
-		root: (solid: boolean, active: boolean, focused: boolean): CSSProperties => ({
+		root: (solid: boolean, size: Size, active: boolean, focused: boolean): CSSProperties => ({
 			display: 'inline-flex',
 			alignItems: 'center',
-			gap: theme.gap.inline,
-			padding: `${theme.space[2]}px ${theme.space[4]}px`,
+			gap: size === 'sm' ? theme.gap.inline : 10,
+			boxSizing: 'border-box',
+			height: HEIGHT[size],
+			padding: `0 ${size === 'sm' ? theme.space[4] : solid ? 22 : 20}px`,
 			borderRadius: theme.radius.full,
 			border: '1px solid',
 			fontFamily: 'inherit',
-			fontSize: theme.fontSize.sm,
-			fontWeight: theme.font.medium,
+			fontSize: size === 'lg' ? theme.fontSize.control : theme.fontSize.sm,
+			fontWeight: solid ? theme.font.semibold : theme.font.medium,
+			lineHeight: 1,
+			whiteSpace: 'nowrap',
 			cursor: 'pointer',
 			textDecoration: 'none',
 			background: solid
 				? active
 					? theme.color.accentFillHover
 					: theme.color.accentFill
-				: active
-					? theme.color.surfaceHover
-					: theme.color.surface,
+				: size === 'lg'
+					? theme.color.control
+					: theme.color.surface2,
 			borderColor: solid
 				? active
 					? theme.color.accentFillHover
 					: theme.color.accentFill
 				: active
-					? theme.color.borderStrong
-					: theme.color.border,
-			color: solid ? theme.color.onAccent : theme.color.text,
-			transition: `background ${theme.transition.fast}, border-color ${theme.transition.fast}`,
+					? theme.color.accentFill
+					: theme.color.borderStrong,
+			color: solid ? theme.color.onAccent : active ? theme.color.text : theme.color.textControl,
+			transition: `background ${theme.transition.fast}, border-color ${theme.transition.fast}, color ${theme.transition.fast}`,
 			...focusRing(focused, theme.color.accent),
 		}),
 	});

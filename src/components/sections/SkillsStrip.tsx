@@ -2,33 +2,69 @@ import { useMemo } from 'react';
 import { useTheme } from '../../theme/ThemeProvider';
 import type { Theme } from '../../theme/ThemeProvider';
 import { styleSheet } from '../../theme/styleSheet';
-import { Row } from '../ui/Row';
+import type { SkillGroup } from '../../types/portfolio';
+import { Section } from '../layout/Section';
 import { Tag } from '../ui/Tag';
 import { TechIcon } from '../ui/TechIcon';
 
-type SkillsStripProps = { skills: string[] };
+type SkillsStripProps = { groups: SkillGroup[] };
 
-export function SkillsStrip({ skills }: SkillsStripProps) {
+export function SkillsStrip({ groups }: SkillsStripProps) {
 	const theme = useTheme();
 	const styles = useMemo(() => createStyles(theme), [theme]);
 
 	return (
-		<div aria-label="Core skills" style={styles.root}>
-			<Row>
-				{skills.map((skill) => (
-					<Tag key={skill}>
-						<TechIcon name={skill} />
-						{skill}
-					</Tag>
+		<Section
+			id="skills"
+			title="Core skills"
+			subtitle="What I use day to day for mobile apps, the web and the backend.">
+			<div style={styles.panel}>
+				{groups.map((group) => (
+					<div key={group.name} style={styles.group}>
+						<p style={styles.name}>{group.name}</p>
+						<div style={styles.chips}>
+							{group.items.map((skill) => (
+								<Tag key={skill} size="chip">
+									<TechIcon name={skill} />
+									{skill}
+								</Tag>
+							))}
+						</div>
+					</div>
 				))}
-			</Row>
-		</div>
+			</div>
+		</Section>
 	);
 }
 
 const createStyles = (theme: Theme) =>
 	styleSheet({
-		root: {
-			marginTop: theme.gap.block,
+		panel: {
+			display: 'flex',
+			flexDirection: 'column',
+			gap: 14,
+			padding: theme.space[5],
+			border: `1px solid ${theme.color.border}`,
+			borderRadius: theme.radius.card,
+			background: theme.color.control,
+		},
+		group: {
+			display: 'flex',
+			flexWrap: 'wrap',
+			alignItems: 'baseline',
+			gap: '8px 16px',
+		},
+		name: {
+			margin: 0,
+			flex: '0 0 110px',
+			fontSize: theme.fontSize.label,
+			fontWeight: theme.font.medium,
+			color: theme.color.textMuted,
+		},
+		chips: {
+			flex: '1 1 400px',
+			display: 'flex',
+			flexWrap: 'wrap',
+			gap: theme.space[2],
 		},
 	});

@@ -10,10 +10,10 @@ export function SiteFooter() {
 
 	return (
 		<footer style={styles.root}>
-			<span>
+			<p style={styles.line}>
 				© {new Date().getFullYear()} {profile.name}
-			</span>
-			<span>Built with React, TypeScript and Motion.</span>
+			</p>
+			<p style={styles.line}>Built with React, TypeScript and Motion.</p>
 		</footer>
 	);
 }
@@ -21,14 +21,19 @@ export function SiteFooter() {
 const createStyles = (theme: Theme) =>
 	styleSheet({
 		root: {
-			marginTop: theme.layout.sectionGap,
-			paddingBottom: theme.gap.block,
+			maxWidth: theme.layout.shellWidth,
+			boxSizing: 'border-box',
+			margin: `${theme.layout.sectionGap} auto 0`,
+			padding: `28px ${theme.layout.gutter} 48px`,
+			borderTop: `1px solid ${theme.color.divider}`,
 			display: 'flex',
 			flexWrap: 'wrap',
-			alignItems: 'center',
 			justifyContent: 'space-between',
-			gap: theme.gap.tight,
+			gap: theme.space[2],
 			color: theme.color.textFaint,
-			fontSize: theme.fontSize.xs,
+			fontSize: theme.fontSize.label,
+		},
+		line: {
+			margin: 0,
 		},
 	});

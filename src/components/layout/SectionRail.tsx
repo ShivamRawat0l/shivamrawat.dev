@@ -29,18 +29,16 @@ const createStyles = (theme: Theme) =>
 	styleSheet({
 		rail: {
 			position: 'sticky',
-			top: 0,
-			alignSelf: 'start',
-			height: '100dvh',
+			top: 56,
+			alignSelf: 'flex-start',
 			width: theme.layout.railWidth,
 			flexShrink: 0,
 			boxSizing: 'border-box',
 			display: 'flex',
 			flexDirection: 'column',
-			justifyContent: 'center',
 			alignItems: 'stretch',
 			gap: theme.space[1],
-			padding: theme.layout.edge,
+			paddingTop: theme.space[2],
 		},
 		strip: {
 			position: 'fixed',

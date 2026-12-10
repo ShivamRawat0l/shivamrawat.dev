@@ -25,7 +25,7 @@ const createStyles = (theme: Theme) =>
 		root: (color?: string): CSSProperties => ({
 			display: 'inline-flex',
 			alignItems: 'center',
-			color: color ?? theme.color.textFaint,
-			fontSize: '1em',
+			color: color ?? theme.color.textMuted,
+			fontSize: '0.92em',
 		}),
 	});

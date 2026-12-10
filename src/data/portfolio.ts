@@ -1,4 +1,4 @@
-import type { Education, Experience, Project, SocialLink } from '../types/portfolio';
+import type { Education, Experience, Project, SkillGroup, SocialLink } from '../types/portfolio';
 
 const CAREER_START = new Date('2021-08-01');
 
@@ -9,11 +9,11 @@ export const profile = {
 	nameHindi: 'शिवम रावत',
 	role: 'Senior React Native Engineer',
 	location: 'Dehradun, India',
-	availability: 'Open to interesting mobile work',
+	availability: 'Open to work',
 	summary:
-		'Mobile developer with 5+ years across cross-platform and native iOS. I build scalable mobile architectures, integrate complex third-party SDKs, and ship with React Native, SwiftUI, UIKit and TypeScript.',
+		"I've been building mobile apps for over 5 years, mostly in React Native and native iOS. I like the hard parts: app architecture, tricky third-party SDKs, and getting React Native, SwiftUI and UIKit to work well together.",
 	email: 'shivamrawat2806@gmail.com',
-	phone: '+91 89792 90927',
+	phone: '+918979290927',
 	github: 'https://github.com/ShivamRawat0l/',
 	githubHandle: 'ShivamRawat0l',
 	resume: 'Resume.pdf',
@@ -31,99 +31,104 @@ export const experiences: Experience[] = [
 	{
 		company: 'Asteride',
 		role: 'Senior React Native Engineer',
-		duration: 'June 2026 — Current',
+		duration: 'Jun 2026 to Present',
+		current: true,
 	},
 	{
 		company: 'Grid Dynamics',
 		role: 'Mobile Engineer',
-		duration: 'Dec 2021 — April 2026',
+		duration: 'Dec 2021 to Apr 2026',
 	},
 	{
-		company: 'Mutual Mobile — A Grid Dynamics Company',
+		company: 'Mutual Mobile (a Grid Dynamics company)',
 		role: 'React Native Intern',
-		duration: 'Aug 2021 — Dec 2021',
+		duration: 'Aug 2021 to Dec 2021',
 	},
 ];
 
 export const professionalProjects: Project[] = [
 	{
 		title: 'Asteride',
-		description: 'Ride-hailing app — codebase rescue, a React Native version jump, and live ride tracking.',
+		description: 'An app for motorcycle riders. I cleaned up the codebase, upgraded React Native and added live ride tracking.',
 		points: [
-			'Refactored the whole code base and fixed the bugs caused by AI.',
-			'Upgraded the React Native project to the latest version and migrated the old codebase with the help of AI.',
-			'Added live tracking functionality to follow the user through an entire ride.',
-			'Worked on the CarPlay and Android Auto integration so the app can be used straight from the car dashboard.',
+			'Went through the whole codebase, refactored it and fixed the bugs that AI generated code had left behind.',
+			'Upgraded the app to the latest React Native version and used AI to help move the old code over.',
+			'Built live tracking so riders can follow a ride from start to finish.',
+			'Worked on the CarPlay and Android Auto integration so riders can use the app right from their car dashboard.',
 		],
 		stack: ['React Native', 'TypeScript', 'Maps'],
+		links: [
+			{ label: 'App Store', url: 'https://apps.apple.com/app/asteride/id1527740977' },
+			{ label: 'Play Store', url: 'https://play.google.com/store/apps/details?id=com.asteride' },
+		],
 	},
 	{
 		title: 'Experian',
-		description: 'Legacy iOS codebase rearchitected into a server-driven UI system.',
+		description: 'Turned an old iOS codebase into a server driven UI system.',
 		points: [
-			'Architected and refactored a legacy codebase into a Server Driven UI system using GraphQL.',
-			'Implemented real-time data streaming via SSE (Server Sent Events), reducing latency for live content updates.',
-			'Collaborated across cross-functional teams to bridge technical requirements with scalable product features.',
+			'Rebuilt a legacy codebase around a server driven UI, powered by GraphQL.',
+			'Added live updates with Server Sent Events, so new content shows up without delay.',
+			'Worked closely with product, design and backend teams to turn requirements into features that scale.',
 		],
 		stack: ['Swift', 'GraphQL', 'SSE'],
 	},
 	{
 		title: 'Mars Framework',
-		description: 'ML-powered .xcframework for pet health image analysis, distributed via GitHub.',
+		description: 'An iOS framework that uses machine learning to check pet health from photos.',
 		points: [
-			'Architected an ML-powered .xcframework for pet health image analysis, distributed via GitHub with 90% code test coverage.',
-			'Built a zero-dependency GraphQL client to keep the framework footprint light.',
-			'Developed a Server Driven UI (SDUI) system to dynamically control complex survey flows, enabling realtime logic updates.',
+			'Designed and built the .xcframework, with 90% test coverage.',
+			'Wrote a small GraphQL client with no dependencies to keep the framework light.',
+			'Built a server driven UI for the survey flows, so the logic can change without an app update.',
 		],
 		stack: ['Swift', 'GraphQL', 'Testing'],
 	},
 	{
 		title: 'CSC',
-		description: 'UI/UX modernisation of a mature iOS codebase from UIKit to SwiftUI.',
+		description: 'Moved a mature iOS app from UIKit to SwiftUI.',
 		points: [
-			'Led a UI/UX modernization, transitioning a mature iOS codebase from UIKit to SwiftUI with modern concurrency patterns.',
-			'Bridged SwiftUI functional gaps by engineering custom UIKit components using UITextField.',
+			'Led the move to SwiftUI and brought in modern Swift concurrency.',
+			"Built custom UIKit components on top of UITextField where SwiftUI couldn't do the job yet.",
 		],
 		stack: ['SwiftUI', 'UIKit', 'iOS'],
 	},
 	{
 		title: 'Mint Dentistry',
-		description: 'Dental healthcare app with map-based clinic discovery and background geolocation.',
+		description: 'A dental care app for finding nearby clinics on a map.',
 		points: [
-			'Developed a React Native application for dental healthcare, integrating map-based superclusters for clinic discovery.',
-			'Implemented persistent geolocation tracking via react-native-background-geolocation.',
-			'Integrated the Urban Airship SDK for cross-platform push notification delivery and engagement tracking.',
-			'Enhanced UX through fluid animations and custom-built location features, improving app retention and usability.',
+			'Built map clustering so hundreds of clinics stay easy to browse.',
+			'Added background location tracking with react-native-background-geolocation.',
+			'Set up the Urban Airship SDK for push notifications and engagement tracking on both platforms.',
+			'Made the app nicer to use with smooth animations and custom location features.',
 		],
 		stack: ['React Native', 'Maps', 'Notifications'],
 	},
 	{
 		title: 'Ibble',
-		description: 'Social app with fullstack messaging and video calling.',
+		description: 'A social app with chat and video calls.',
 		points: [
-			'Developed fullstack messaging and video calling features using Twilio and the Agora SDK, prioritizing scalability.',
-			'Built interactive messaging utilities, including read receipts and in-thread content sharing, to enhance communication transparency.',
+			'Built messaging and video calling with Twilio and Agora, designed to handle growth.',
+			'Added read receipts and sharing content inside a conversation.',
 		],
 		stack: ['React Native', 'Twilio', 'Agora'],
 	},
 	{
 		title: 'Delivery',
-		description: 'Delivery platform, plus a published native bridge library and reusable bottom sheet.',
+		description: 'A delivery app. Along the way I published a native bridge library and built a reusable bottom sheet.',
 		points: [
-			'Published a native library (npm) to bridge complex iOS/Android APIs for seamless consumption within React Native environments.',
-			'Built a reusable Bottom Sheet, ensuring consistent UI/UX across different device screen sizes.',
+			'Published an npm library that brings native iOS and Android SDK features into React Native.',
+			'Built a bottom sheet that looks and behaves the same on every screen size.',
 		],
 		stack: ['React Native', 'npm', 'Swift', 'Kotlin'],
 		links: [{ label: 'npm', url: 'https://www.npmjs.com/package/react-native-kustomer-sdk-v2' }],
 	},
 	{
-		title: 'Beyond delivery',
-		description: 'Team-facing work that ran alongside the client projects.',
+		title: 'Other Responsibilities',
+		description: 'Things I did for the team alongside the project work.',
 		points: [
-			'Guided sprint planning through data-driven task estimation and scoping, improving team velocity and predictability.',
-			'Streamlined design-to-dev handoffs by identifying technical blockers early in the mockup review phase.',
-			'Conducted technical demos for clients, translating engineering progress into clear business value.',
-			'Mentored team members through comprehensive code reviews and QA checks to ensure reliability and best practices.',
+			'Helped plan sprints and estimate work, which made our timelines more reliable.',
+			'Reviewed designs early to catch technical problems before development started.',
+			'Gave demos to clients and explained progress in terms that mattered to them.',
+			'Mentored teammates through code reviews and QA checks.',
 		],
 		stack: ['Agile', 'Mentoring', 'SDLC'],
 	},
@@ -132,19 +137,19 @@ export const professionalProjects: Project[] = [
 export const personalProjects: Project[] = [
 	{
 		title: 'Paperlane',
-		description: 'A high-performance notes application built from the ground up, featuring a custom Web Canvas rendering engine.',
+		description: 'A fast notes app I built from scratch, with my own rendering engine on top of the Web Canvas.',
 		stack: ['React.js', 'Canvas API', 'TypeScript'],
 		links: [{ label: 'Website', url: 'https://paperlane.dev' }],
 	},
 	{
 		title: 'Native Menu',
-		description: 'Open source React Native library that bridges native menu components, providing a high-performance UI experience.',
+		description: 'An open source React Native library that gives you the real native menus on iOS and Android.',
 		stack: ['React Native', 'Swift', 'Kotlin', 'npm'],
 		links: [{ label: 'npm', url: 'https://www.npmjs.com/package/@rn-elementary/menu' }],
 	},
 	{
 		title: 'Loaders',
-		description: 'Lightweight, high-performance React Native animation library optimized for 60FPS using the Reanimated API.',
+		description: 'A small collection of React Native loading animations, built with Reanimated to run at 60 FPS.',
 		stack: ['React Native', 'Reanimated', 'npm'],
 		links: [
 			{ label: 'GitHub', url: 'https://github.com/ShivamRawat0l/react-native-loader-collection' },
@@ -153,37 +158,19 @@ export const personalProjects: Project[] = [
 	},
 	{
 		title: 'Speed Reader',
-		description: 'Cross-platform ebook application in React Native, focused on reading algorithms and a minimalist UI/UX.',
+		description: 'An ebook reader for iOS and Android that helps you read faster, with a simple, clean UI.',
 		stack: ['React Native', 'Mobile UX'],
 		links: [{ label: 'YouTube', url: 'https://www.youtube.com/watch?v=8m6WXvXmC_E' }],
 	},
 ];
 
-export const education: Education[] = [{ level: 'Bachelors, Computer Science', school: 'DIT University, Dehradun', year: '2017 — 2021' }];
+export const education: Education[] = [{ level: "Bachelor's, Computer Science", school: 'DIT University, Dehradun', year: '2017 to 2021' }];
 
-export const skills = [
-	'React Native',
-	'Reanimated',
-	'TypeScript',
-	'Swift',
-	'SwiftUI',
-	'React.js',
-	'Node.js',
-	'GraphQL',
-	'REST',
-	'Redux',
-	'MobX',
-	'Zustand',
-	'Expo',
-	'Notifications',
-	'CI/CD',
-	'System Design',
-	'Data Structures',
-	'Algorithms',
-	'AI Agents',
-	'Twilio',
-	'Appwrite',
-	'RxDB',
-	'Firebase',
-	'Analytics',
+export const skillGroups: SkillGroup[] = [
+	{ name: 'Mobile', items: ['React Native', 'Reanimated', 'Expo', 'Swift', 'SwiftUI', 'CarPlay', 'Android Auto', 'Notifications'] },
+	{ name: 'Web & APIs', items: ['TypeScript', 'React.js', 'Node.js', 'GraphQL', 'REST'] },
+	{ name: 'Database', items: ['MongoDB', 'PostgreSQL'] },
+	{ name: 'State', items: ['Redux', 'MobX', 'Zustand'] },
+	{ name: 'Services', items: ['Firebase', 'Appwrite', 'Twilio', 'Razorpay', 'Urban Airship', 'Sentry', 'RxDB', 'Analytics'] },
+	{ name: 'Practice', items: ['System Design', 'Data Structures', 'Algorithms', 'CI/CD', 'AI Agents'] },
 ];

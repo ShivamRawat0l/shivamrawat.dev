@@ -7,10 +7,9 @@ import { Section } from '../layout/Section';
 import { Bullets } from '../ui/Bullets';
 import { Card } from '../ui/Card';
 import { Heading3 } from '../ui/Heading3';
-import { Row } from '../ui/Row';
-import { Tag } from '../ui/Tag';
-import { TechIcon } from '../ui/TechIcon';
-import { ProjectLinks } from './ProjectLinks';
+import { StackTags } from '../ui/StackTags';
+import { TextLink } from '../ui/TextLink';
+import { linkIcons } from './ProjectLinks';
 
 type ProjectsSectionProps = { items: Project[] };
 
@@ -19,22 +18,28 @@ export function ProjectsSection({ items }: ProjectsSectionProps) {
 	const styles = useMemo(() => createStyles(theme), [theme]);
 
 	return (
-		<Section id="work" title="Client work" subtitle="Products shipped at Asteride, Grid Dynamics and Mutual Mobile.">
+		<Section id="work" title="Projects" subtitle="Apps I worked on at Asteride, Grid Dynamics and Mutual Mobile.">
 			<div style={styles.grid}>
 				{items.map((item) => (
 					<Card key={item.title}>
 						<Heading3 large>{item.title}</Heading3>
 						<p style={styles.description}>{item.description}</p>
-						<Row>
-							{item.stack.map((stack) => (
-								<Tag key={stack}>
-									<TechIcon name={stack} />
-									{stack}
-								</Tag>
-							))}
-						</Row>
-						{item.points?.length ? <Bullets items={item.points} large /> : null}
-						{item.links?.length ? <ProjectLinks links={item.links} /> : null}
+						<StackTags items={item.stack} />
+						<div aria-hidden="true" style={styles.rule} />
+						{item.points?.length ? <Bullets items={item.points} /> : null}
+						{item.links?.length ? (
+							<div style={styles.links}>
+								{item.links.map((link) => {
+									const { icon: Icon, color } = linkIcons[link.label];
+									return (
+										<TextLink key={link.url} href={link.url}>
+											<Icon aria-hidden="true" color={color} />
+											View on {link.label} →
+										</TextLink>
+									);
+								})}
+							</div>
+						) : null}
 					</Card>
 				))}
 			</div>
@@ -47,12 +52,21 @@ const createStyles = (theme: Theme) =>
 		grid: {
 			display: 'grid',
 			alignItems: 'stretch',
-			gap: theme.gap.stack,
-			gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 22rem), 1fr))',
+			gap: 20,
+			gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
 		},
 		description: {
 			margin: 0,
-			color: theme.color.textMuted,
-			fontSize: theme.fontSize.base,
+			fontSize: theme.fontSize.card,
+			color: theme.color.textBody,
+		},
+		links: {
+			display: 'flex',
+			flexWrap: 'wrap',
+			gap: `${theme.space[2]}px ${theme.space[5]}px`,
+		},
+		rule: {
+			height: 1,
+			background: theme.color.divider,
 		},
 	});

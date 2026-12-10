@@ -1,5 +1,5 @@
 export type ProjectLink = {
-	label: 'GitHub' | 'npm' | 'YouTube' | 'Website';
+	label: 'GitHub' | 'npm' | 'YouTube' | 'Website' | 'App Store' | 'Play Store';
 	url: string;
 };
 
@@ -7,6 +7,7 @@ export type Experience = {
 	company: string;
 	role: string;
 	duration: string;
+	current?: boolean;
 };
 
 export type Project = {
@@ -26,4 +27,9 @@ export type Education = {
 export type SocialLink = {
 	label: string;
 	url: string;
+};
+
+export type SkillGroup = {
+	name: string;
+	items: string[];
 };

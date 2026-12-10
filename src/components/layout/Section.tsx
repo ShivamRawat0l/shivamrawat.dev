@@ -15,9 +15,11 @@ export function Section({ id, title, subtitle, children }: SectionProps) {
 	const styles = useMemo(() => createStyles(theme), [theme]);
 
 	return (
-		<section id={id} style={styles.root}>
-			<header style={styles.header}>
-				<h2 style={styles.title}>{title}</h2>
+		<section id={id} aria-labelledby={`${id}-title`} style={styles.root}>
+			<header>
+				<h2 id={`${id}-title`} style={styles.title}>
+					{title}
+				</h2>
 				{subtitle ? <p style={styles.subtitle}>{subtitle}</p> : null}
 			</header>
 			{children}
@@ -28,26 +30,23 @@ export function Section({ id, title, subtitle, children }: SectionProps) {
 const createStyles = (theme: Theme) =>
 	styleSheet({
 		root: {
+			display: 'flex',
+			flexDirection: 'column',
+			gap: 28,
 			paddingTop: theme.layout.sectionGap,
 			scrollMarginTop: theme.gap.header,
 		},
-		header: {
-			display: 'grid',
-			justifyItems: 'start',
-			gap: theme.gap.tight,
-			marginBottom: theme.gap.header,
-		},
 		title: {
 			margin: 0,
+			fontFamily: theme.font.display,
 			fontSize: theme.fontSize.h2,
-			fontWeight: theme.font.bold,
-			lineHeight: 1.15,
+			fontWeight: theme.font.semibold,
+			letterSpacing: '-0.01em',
+			lineHeight: 1.2,
 			color: theme.color.text,
 		},
 		subtitle: {
-			margin: 0,
-			maxWidth: '46rem',
+			margin: '6px 0 0',
 			color: theme.color.textMuted,
-			fontSize: theme.fontSize.sm,
 		},
 	});

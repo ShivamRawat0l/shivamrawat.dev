@@ -1,4 +1,4 @@
-# Shivam Rawat — Portfolio
+# Shivam Rawat: Portfolio
 
 Personal site showcasing experience, client and side projects, writing, and contact details.
 Light/dark themed, single page, no framework beyond React.
@@ -46,13 +46,13 @@ const createStyles = (theme: Theme) =>
 const styles = useMemo(() => createStyles(theme), [theme]);
 ```
 
-- `src/theme/tokens.ts` — radius, spacing scale, type scale, layout metrics
-- `src/theme/palettes.ts` — the light and dark colour palettes
-- `src/theme/ThemeProvider.tsx` — theme state (follows the OS by default), font loading, document styles
+- `src/theme/tokens.ts`: radius, spacing scale, type scale, layout metrics
+- `src/theme/palettes.ts`: the light and dark colour palettes
+- `src/theme/ThemeProvider.tsx`: theme state (follows the OS by default), font loading, document styles
 
 ## Editing content
 
-All copy lives in `src/data/portfolio.ts` — profile, experience, projects and education.
+All copy lives in `src/data/portfolio.ts`: profile, experience, projects and education.
 
 ## Code stats
 
@@ -66,15 +66,16 @@ github.com/AlDanial/cloc v 2.06
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-TypeScript                      45            211              8           1916
-JSON                             9              0              0           1202
-HTML                             2              6             14             94
+TypeScript                      48            236             45           2275
+JSON                            10              0              0           1214
+HTML                             2              6             14             96
+JavaScript                       3             10              0             59
 Markdown                         1             25              2             58
-JavaScript                       3             10              0             51
 YAML                             1             10              0             43
 Bourne Shell                     3              8              1             24
+Text                             1              2              0              9
 -------------------------------------------------------------------------------
-SUM:                            64            270             25           3388
+SUM:                            69            297             62           3778
 -------------------------------------------------------------------------------
 ```
 
