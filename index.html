@@ -27,18 +27,18 @@
 		<link rel="preload" href="/fonts/Poppins-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
 
 		<script>
-			(function applyThemeBeforeReactLoadsToAvoidFlash() {
-				var useDarkTheme = false;
+			(function applyInitialTheme() {
+				var dark = false;
 				try {
-					useDarkTheme = window.matchMedia('(prefers-color-scheme: dark)').matches;
-					var savedThemePreference = localStorage.getItem('theme-preference');
-					if (savedThemePreference === 'light' || savedThemePreference === 'dark') useDarkTheme = savedThemePreference === 'dark';
-				} catch (keepOperatingSystemThemeWhenStorageIsBlocked) {}
+					dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+					var saved = localStorage.getItem('theme-preference');
+					if (saved === 'light' || saved === 'dark') dark = saved === 'dark';
+				} catch (storageBlocked) {}
 				var root = document.documentElement;
-				root.dataset.theme = useDarkTheme ? 'dark' : 'light';
-				root.style.colorScheme = useDarkTheme ? 'dark' : 'light';
-				root.style.background = useDarkTheme ? '#101310' : '#f8faf4';
-				root.style.color = useDarkTheme ? '#c3cabd' : '#353c32';
+				root.dataset.theme = dark ? 'dark' : 'light';
+				root.style.colorScheme = dark ? 'dark' : 'light';
+				root.style.background = dark ? '#101310' : '#f8faf4';
+				root.style.color = dark ? '#c3cabd' : '#353c32';
 			})();
 		</script>
 	</head>
